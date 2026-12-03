@@ -6,6 +6,6 @@ module embotelladora.demo {
     requires com.dlsc.formsfx;
     requires org.kordamp.bootstrapfx.core;
 
-    opens embotelladora.demo to javafx.fxml;
-    exports embotelladora.demo;
+    opens cuarteto.proyectoexamen to javafx.fxml;
+    exports cuarteto.proyectoexamen;
 }

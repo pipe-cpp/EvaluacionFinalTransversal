@@ -1,4 +1,4 @@
-package embotelladora.demo.controlador;
+package cuarteto.proyectoexamen.controlador;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

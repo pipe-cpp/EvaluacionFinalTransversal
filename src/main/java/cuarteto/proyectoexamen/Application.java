@@ -1,4 +1,4 @@
-package embotelladora.demo;
+package cuarteto.proyectoexamen;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
