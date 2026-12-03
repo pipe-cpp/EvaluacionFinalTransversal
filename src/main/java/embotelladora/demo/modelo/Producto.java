@@ -1,11 +1,14 @@
 package embotelladora.demo.modelo;
 
 public abstract class Producto {
+    //atributos
     String codigo;
     String nombre;
     double precioUnitario;
     int stock;
     int volumenMl;
+
+    //constructores
 
     public Producto() {
     }
@@ -17,6 +20,7 @@ public abstract class Producto {
         this.stock = stock;
         this.volumenMl = volumenMl;
     }
+    //getters and setters
 
     public String getCodigo() {
         return codigo;
@@ -57,8 +61,20 @@ public abstract class Producto {
     public void setVolumenMl(int volumenMl) {
         this.volumenMl = volumenMl;
     }
+    //metodos abstractos
 
     public abstract void  calcularPrecio();
     public abstract void  obtenerDescripcion();
+
+    //metodos
+    public int agregarStock(){
+        this.stock++;
+        return this.stock;
+    }
+    public int descontarStock(){
+        this.stock--;
+        return this.stock;
+    }
+
 
 }
