@@ -2,32 +2,32 @@ package cuarteto.proyectoexamen.modelo;
 
 public class BebidaNatural extends Producto{
 
-    private double porsentajeFruta;
-    private boolean contieneCorserbantes;
+    private double porcentajeFruta;
+    private boolean contieneCorservantes;
 
     public BebidaNatural() {
     }
 
-    public BebidaNatural(String codigo, String nombre, double precioUnitario, int stock, int volumenMl, double porsentajeFruta, boolean contieneCorserbantes) {
+    public BebidaNatural(String codigo, String nombre, double precioUnitario, int stock, int volumenMl, double porcentajeFruta, boolean contieneCorservantes) {
         super(codigo, nombre, precioUnitario, stock, volumenMl);
-        setPorsentajeFruta(porsentajeFruta);
-        setContieneCorserbantes(contieneCorserbantes);
+        setPorcentajeFruta(porcentajeFruta);
+        setContieneCorservantes(contieneCorservantes);
     }
 
-    public double getPorsentajeFruta() {
-        return porsentajeFruta;
+    public double getPorcentajeFruta() {
+        return porcentajeFruta;
     }
 
-    public void setPorsentajeFruta(double porsentajeFruta) {
-        this.porsentajeFruta = porsentajeFruta;
+    public void setPorcentajeFruta(double porcentajeFruta) {
+        this.porcentajeFruta = porcentajeFruta;
     }
 
-    public boolean isContieneCorserbantes() {
-        return contieneCorserbantes;
+    public boolean isContieneCorservantes() {
+        return contieneCorservantes;
     }
 
-    public void setContieneCorserbantes(boolean contieneCorserbantes) {
-        this.contieneCorserbantes = contieneCorserbantes;
+    public void setContieneCorservantes(boolean contieneCorservantes) {
+        this.contieneCorservantes = contieneCorservantes;
     }
 
     @Override

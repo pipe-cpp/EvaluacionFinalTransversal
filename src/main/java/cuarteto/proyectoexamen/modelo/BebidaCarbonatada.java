@@ -33,6 +33,11 @@ public class BebidaCarbonatada  extends Producto{
     @Override
     public void calcularPrecio() {
 
+        /*
+Nivel de gasificación	Volúmenes de CO₂	Gramos de CO₂ en 500 ml	Costo insumo industrial
+Suave (Light gas)	1,5 – 2,0 vol	~1,5 – 2,0 g	~$5
+Estándar (Refresco)	2,5 – 3,5 vol	~2,5 – 3,4 g	~$10
+Intenso (Strong gas) 4.0 - 5.0 vol  ~$15 */
 
     }
 
