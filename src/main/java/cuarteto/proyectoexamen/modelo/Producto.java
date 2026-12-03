@@ -43,6 +43,9 @@ public abstract class Producto {
     }
 
     public void setPrecioUnitario(double precioUnitario) {
+        if (precioUnitario <= 0) {
+            throw new IllegalArgumentException("El precio debe ser mayor que 0."); //validacion precio unitario debe ser mayor que cero.
+        }
         this.precioUnitario = precioUnitario;
     }
 
@@ -51,6 +54,9 @@ public abstract class Producto {
     }
 
     public void setStock(int stock) {
+        if (stock < 0) {
+            throw new IllegalArgumentException("El stock no puede ser negativo"); //validacion El stock inicial no puede ser negativo.
+        }
         this.stock = stock;
     }
 
@@ -59,6 +65,9 @@ public abstract class Producto {
     }
 
     public void setVolumenMl(int volumenMl) {
+        if (volumenMl <= 0) {
+            throw new IllegalArgumentException("El volumen debe ser mayor que 0."); //Validacion El volumen de los productos debe ser mayor que cero.
+        }
         this.volumenMl = volumenMl;
     }
     //metodos abstractos
@@ -75,7 +84,4 @@ public abstract class Producto {
         this.stock--;
         return this.stock;
     }
-
-
-
 }
