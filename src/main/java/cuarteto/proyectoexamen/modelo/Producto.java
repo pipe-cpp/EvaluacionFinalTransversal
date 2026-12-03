@@ -2,11 +2,11 @@ package cuarteto.proyectoexamen.modelo;
 
 public abstract class Producto {
     //atributos
-    String codigo;
-    String nombre;
-    double precioUnitario;
-    int stock;
-    int volumenMl;
+    private String codigo;
+    private String nombre;
+    private double precioUnitario;
+    private int stock;
+    private int volumenMl;
 
     //constructores
 
@@ -75,6 +75,7 @@ public abstract class Producto {
         this.stock--;
         return this.stock;
     }
+
 
 
 }
