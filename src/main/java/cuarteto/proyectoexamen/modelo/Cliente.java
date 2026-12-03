@@ -11,10 +11,10 @@ public class Cliente {
     }
 
     public Cliente(String rut, String nombre, String direccion, String telefono) {
-        this.rut = rut;
-        this.nombre = nombre;
-        this.direccion = direccion;
-        this.telefono = telefono;
+        setRut(rut);
+        setNombre(nombre);
+        setDireccion(direccion);
+        setTelefono(telefono);
 
     }
 

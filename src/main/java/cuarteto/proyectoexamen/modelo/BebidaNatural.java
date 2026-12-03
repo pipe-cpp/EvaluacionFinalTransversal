@@ -10,8 +10,8 @@ public class BebidaNatural extends Producto{
 
     public BebidaNatural(String codigo, String nombre, double precioUnitario, int stock, int volumenMl, double porsentajeFruta, boolean contieneCorserbantes) {
         super(codigo, nombre, precioUnitario, stock, volumenMl);
-        this.porsentajeFruta = porsentajeFruta;
-        this.contieneCorserbantes = contieneCorserbantes;
+        setPorsentajeFruta(porsentajeFruta);
+        setContieneCorserbantes(contieneCorserbantes);
     }
 
     public double getPorsentajeFruta() {
