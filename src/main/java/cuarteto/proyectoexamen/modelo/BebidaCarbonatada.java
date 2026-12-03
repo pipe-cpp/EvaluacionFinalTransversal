@@ -10,8 +10,8 @@ public class BebidaCarbonatada  extends Producto{
 
     public BebidaCarbonatada(String codigo, String nombre, double precioUnitario, int stock, int volumenMl, double nivelGasificacion, String sabor) {
         super(codigo, nombre, precioUnitario, stock, volumenMl);
-        this.nivelGasificacion = nivelGasificacion;
-        this.sabor = sabor;
+        setNivelGasificacion(nivelGasificacion);
+        setSabor(sabor);
     }
 
     public double getNivelGasificacion() {
