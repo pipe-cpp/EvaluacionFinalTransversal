@@ -1,6 +1,7 @@
 package cuarteto.proyectoexamen.modelo;
 
-public class GestionInventario {
+public interface GestionInventario {
+
     public void agregarStock(String codigo, int cantidad);
 
     public void descontarStock(String codigo, int cantidad);
