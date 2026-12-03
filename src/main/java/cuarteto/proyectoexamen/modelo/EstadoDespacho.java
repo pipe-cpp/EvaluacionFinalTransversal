@@ -7,7 +7,7 @@ public class EstadoDespacho {
     }
 
     public EstadoDespacho(TipoEstadoDespacho estado) {
-        this.estado = estado=TipoEstadoDespacho.PENDIENTE;
+        setEstado(estado);
     }
 
     public TipoEstadoDespacho getEstado() {
