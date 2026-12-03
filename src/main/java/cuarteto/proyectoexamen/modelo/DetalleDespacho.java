@@ -1,20 +1,17 @@
-package cuarteto.proyectoexamen.modelo;
+package cuarteto.proyectoexamen.model;
+
+import cuarteto.proyectoexamen.exception.DespachoInvalidoException;
 
 public class DetalleDespacho {
+
     private Producto producto;
     private int cantidad;
-    private double precio;
-    public DetalleDespacho(){}
+    private double precioUnitario;
 
-    public DetalleDespacho(Producto producto, int cantidad, double precio) {
+    public DetalleDespacho(Producto producto, int cantidad, double precioUnitario) {
         setProducto(producto);
         setCantidad(cantidad);
-        setPrecio(precio);
-    }
-
-    public DetalleDespacho(Producto producto, int cantidad) {
-        this.producto = producto;
-        this.cantidad = cantidad;
+        setPrecioUnitario(precioUnitario);
     }
 
     public Producto getProducto() {
@@ -22,6 +19,9 @@ public class DetalleDespacho {
     }
 
     public void setProducto(Producto producto) {
+        if (producto == null) {
+            throw new IllegalArgumentException("El producto no puede ser nulo.");
+        }
         this.producto = producto;
     }
 
@@ -30,23 +30,31 @@ public class DetalleDespacho {
     }
 
     public void setCantidad(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
+        }
         this.cantidad = cantidad;
     }
 
-    public double getPrecio() {
-        return precio;
+    public double getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void setPrecioUnitario(double precioUnitario) {
+        if (precioUnitario <= 0) {
+            throw new IllegalArgumentException("El precio unitario debe ser mayor que cero.");
+        }
+        this.precioUnitario = precioUnitario;
     }
 
-    public double calcularSubtotal(){
-        return cantidad * precio;
+    public double calcularSubtotal() {
+        return precioUnitario * cantidad;
     }
 
-    private boolean validarCantidad(){
-        return false;
+    public void validarCantidad() throws DespachoInvalidoException {
+        if (cantidad <= 0) {
+            throw new DespachoInvalidoException("La cantidad del detalle debe ser mayor que cero.");
+        }
     }
 }
 
