@@ -1,5 +1,7 @@
 package cuarteto.proyectoexamen.modelo;
 
+import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
+
 public abstract class Producto {
     //atributos
     private String codigo;
@@ -70,18 +72,29 @@ public abstract class Producto {
         }
         this.volumenMl = volumenMl;
     }
+
     //metodos abstractos
 
     public abstract void  calcularPrecio();
     public abstract void  obtenerDescripcion();
 
     //metodos
-    public int agregarStock(){
-        this.stock++;
+    public int agregarStock(int cantidad){
+        if (cantidad > 0){
+            this.stock += cantidad;
+        } else {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+        }
         return this.stock;
     }
-    public int descontarStock(){
-        this.stock--;
+    public int descontarStock(int cantidad) throws ExcepcionStockInsuficiente {
+        if (cantidad <= 0){
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+        }
+        if (cantidad > stock){
+            throw new ExcepcionStockInsuficiente("Stock insuficiente");
+        }
+        this.stock-= cantidad;
         return this.stock;
     }
 }
