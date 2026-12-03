@@ -1,4 +1,4 @@
-package embotelladora.demo.modelo;
+package cuarteto.proyectoexamen.modelo;
 
 public abstract class Producto {
     //atributos
