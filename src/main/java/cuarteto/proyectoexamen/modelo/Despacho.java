@@ -1,7 +1,7 @@
 package cuarteto.proyectoexamen.model;
 
-import cuarteto.proyectoexamen.exception.DespachoInvalidoException;
-import cuarteto.proyectoexamen.exception.StockInsuficienteException;
+import cuarteto.proyectoexamen.exception.ExcepcionDespachoInvalido;
+import cuarteto.proyectoexamen.exception.ExcepcionStockInsuficiente;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -66,13 +66,13 @@ public class Despacho {
 
     public void agregarDetalle(Producto producto, int cantidad) throws DespachoInvalidoException {
         if (estado != EstadoDespacho.PENDIENTE) {
-            throw new DespachoInvalidoException("Solo se pueden agregar productos a un despacho pendiente.");
+            throw new ExcepcionDespachoInvalido("Solo se pueden agregar productos a un despacho pendiente.");
         }
         if (producto == null) {
-            throw new DespachoInvalidoException("El producto no puede ser nulo.");
+            throw new ExcepcionDespachoInvalido("El producto no puede ser nulo.");
         }
         if (cantidad <= 0) {
-            throw new DespachoInvalidoException("La cantidad debe ser mayor que cero.");
+            throw new ExcepcionDespachoInvalido("La cantidad debe ser mayor que cero.");
         }
         DetalleDespacho detalle = new DetalleDespacho(producto, cantidad, producto.getPrecioUnitario());
         detalles.add(detalle);
@@ -102,11 +102,11 @@ public class Despacho {
             throw new DespachoInvalidoException("Un despacho cancelado no puede confirmarse.");
         }
         if (detalles.isEmpty()) {
-            throw new DespachoInvalidoException("El despacho debe contener al menos un producto.");
+            throw new ExcepcionDespachoInvalido("El despacho debe contener al menos un producto.");
         }
         for (DetalleDespacho detalle : detalles) {
             if (detalle.getProducto().getStock() < detalle.getCantidad()) {
-                throw new StockInsuficienteException(
+                throw new ExcepcionStockInsuficiente(
                         "Stock insuficiente para el producto " + detalle.getProducto().getNombre() + ".");
             }
         }
