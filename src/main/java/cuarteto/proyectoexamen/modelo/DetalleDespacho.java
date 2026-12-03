@@ -7,9 +7,9 @@ public class DetalleDespacho {
     public DetalleDespacho(){}
 
     public DetalleDespacho(Producto producto, int cantidad, double precio) {
-        this.producto = producto;
-        this.cantidad = cantidad;
-        this.precio = precio;
+        setProducto(producto);
+        setCantidad(cantidad);
+        setPrecio(precio);
     }
 
     public DetalleDespacho(Producto producto, int cantidad) {
