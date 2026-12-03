@@ -1,7 +1,5 @@
 package cuarteto.proyectoexamen.modelo;
 
-import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
-
 public abstract class Producto {
     //atributos
     private String codigo;
@@ -16,12 +14,13 @@ public abstract class Producto {
     }
 
     public Producto(String codigo, String nombre, double precioUnitario, int stock, int volumenMl) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.precioUnitario = precioUnitario;
-        this.stock = stock;
-        this.volumenMl = volumenMl;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setPrecioUnitario(precioUnitario);
+        setStock(stock);
+        setVolumenMl(volumenMl);
     }
+
     //getters and setters
 
     public String getCodigo() {
@@ -29,15 +28,18 @@ public abstract class Producto {
     }
 
     public void setCodigo(String codigo) {
-            this.codigo = codigo;
+        if (codigo.equals(this.codigo)) {
+            throw new IllegalArgumentException("El codigo ya existe en el sistema"); // validacion Cada producto debe tener un código único.
+        }
+        this.codigo = codigo;
     }
-
     public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+
+        this.nombre = nombre.toUpperCase();
     }
 
     public double getPrecioUnitario() {
@@ -72,7 +74,6 @@ public abstract class Producto {
         }
         this.volumenMl = volumenMl;
     }
-
     //metodos abstractos
 
     public abstract void  calcularPrecio();
@@ -80,21 +81,20 @@ public abstract class Producto {
 
     //metodos
     public int agregarStock(int cantidad){
-        if (cantidad > 0){
-            this.stock += cantidad;
-        } else {
-            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+        if (cantidad<=0){
+            throw new IllegalArgumentException("La cantidad a agregar debe ser mayor que 0.");//validacion No se pueden agregar cantidades negativas o iguales a cero.
         }
+        this.stock += cantidad;
         return this.stock;
     }
-    public int descontarStock(int cantidad) throws ExcepcionStockInsuficiente {
-        if (cantidad <= 0){
-            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+    public int descontarStock(int cantidad){
+        if (cantidad<=0){
+            throw new IllegalArgumentException("La cantidad a descontar debe ser mayor que 0.");
         }
-        if (cantidad > stock){
-            throw new ExcepcionStockInsuficiente("Stock insuficiente");
+        if (cantidad>this.stock){
+            throw new IllegalStateException("Stock insuficiente,la cantidad a descontar no puede superar el Stock del producto"); // validacion	No se puede descontar una cantidad superior al stock disponible.
         }
-        this.stock-= cantidad;
+        this.stock-=cantidad;
         return this.stock;
     }
 }
