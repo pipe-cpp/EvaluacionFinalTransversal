@@ -1,19 +1,19 @@
 package cuarteto.proyectoexamen.interfaces;
 
-import exception.ProductoNoEncontradoException;
-import exception.StockInsuficienteException;
-import model.Producto;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.modelo.Producto;
 
 import java.util.List;
 
 public interface GestionInventario {
 
-    void agregarStock(String codigo, int cantidad) throws ProductoNoEncontradoException;
+    public void agregarStock(String codigo, int cantidad) throws ExcepcionProductoNoEncontrado;
 
-    void descontarStock(String codigo, int cantidad)
-            throws ProductoNoEncontradoException, StockInsuficienteException;
+    public void descontarStock(String codigo, int cantidad)
+            throws ExcepcionProductoNoEncontrado, ExcepcionStockInsuficiente;
 
-    int consultarStock(String codigo) throws ProductoNoEncontradoException;
+     public String consultarStock(String codigo) throws ExcepcionProductoNoEncontrado;
 
     List<Producto> listarProductos();
 }
