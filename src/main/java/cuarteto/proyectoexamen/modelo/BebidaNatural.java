@@ -12,7 +12,6 @@ public class BebidaNatural extends Producto{
         super(codigo, nombre, precioUnitario, stock, volumenMl);
         setPorsentajeFruta(porsentajeFruta);
         setContieneCorserbantes(contieneCorserbantes);
-        
     }
 
     public double getPorsentajeFruta() {
