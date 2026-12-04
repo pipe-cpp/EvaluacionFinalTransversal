@@ -6,11 +6,12 @@ import cuarteto.proyectoexamen.modelo.Producto;
 
 public interface GestionInventario {
 
-    public void agregarStock(String codigo, int cantidad);
+    public void agregarStock(String codigo, int cantidad) throws ProductoNoEncontradoException;
 
-    public void descontarStock(String codigo, int cantidad);
+    public void descontarStock(String codigo, int cantidad)
+            throws ProductoNoEncontradoException, StockInsuficienteException;
 
-    public String consultarStock(String codigo);
+    public int consultarStock(String codigo) throws ProductoNoEncontradoException;
 
     public List<Producto> listarProductos();
 }
