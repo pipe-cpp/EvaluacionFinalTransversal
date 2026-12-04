@@ -1,5 +1,9 @@
 package cuarteto.proyectoexamen.interfaces;
 
+import java.util.List;
+
+import cuarteto.proyectoexamen.modelo.Producto;
+
 public interface GestionInventario {
 
     public void agregarStock(String codigo, int cantidad);
@@ -8,5 +12,5 @@ public interface GestionInventario {
 
     public String consultarStock(String codigo);
 
-    public String listarProductos();
+    public List<Producto> listarProductos();
 }
