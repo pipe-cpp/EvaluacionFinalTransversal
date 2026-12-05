@@ -169,8 +169,8 @@ public class MainController {
             return;
         }
         abrirModal("registrar-producto-view.fxml", "Editar Producto", controller -> {
-            if (controller instanceof RegistrarProductoController rpc) {
-                rpc.configurar(p);
+            if (controller instanceof RegistrarProductoController) {
+                ((RegistrarProductoController) controller).configurar(p);
             }
         });
         refrescarProductos();
@@ -197,7 +197,7 @@ public class MainController {
             refrescarProductos();
             refrescarInventario();
             mostrarExito("Producto eliminado: " + p.getNombre());
-        } catch (ProductoNoEncontradoException e) {
+        } catch (ExcepcionProductoNoEncontrado e) {
             mostrarError(e.getMessage());
         }
     }
@@ -235,7 +235,7 @@ public class MainController {
     @FXML
     private void onBuscar() {
         String filtro = txtBuscar.getText();
-        if (filtro == null || filtro.isBlank()) {
+        if (filtro == null || filtro.trim().isEmpty()) {
             mostrarError("Ingrese un código o nombre para buscar.");
             return;
         }
@@ -274,9 +274,9 @@ public class MainController {
         colProdCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colProdNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
         colProdTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getClass().getSimpleName()));
-        colProdPrecio.setCellValueFactory(c -> new SimpleStringProperty(formatearMoneda(c.getValue().calcularPrecio())));
+        colProdPrecio.setCellValueFactory(c -> new SimpleStringProperty(formatearMoneda(c.getValue().getPrecioUnitario())));
         colProdStock.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getStock()));
-        colProdVolumen.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getVolumenMI()));
+        colProdVolumen.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getVolumenMl()));
         tblProductos.setPlaceholder(new Label("No hay productos para mostrar."));
     }
 
@@ -295,7 +295,7 @@ public class MainController {
         colInvNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
         colInvTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getClass().getSimpleName()));
         colInvStock.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getStock()));
-        colInvPrecio.setCellValueFactory(c -> new SimpleStringProperty(formatearMoneda(c.getValue().calcularPrecio())));
+        colInvPrecio.setCellValueFactory(c -> new SimpleStringProperty(formatearMoneda(c.getValue().getPrecioUnitario())));
         tblInventario.setPlaceholder(new Label("No hay productos en inventario."));
     }
 
@@ -365,8 +365,12 @@ public class MainController {
 
     private void abrirDetalleDespacho(Despacho despacho) {
         abrirModal("detalle-despacho-view.fxml", "Detalle del Despacho", controller -> {
-            if (controller instanceof DetalleDespachoController ddc) {
-                ddc.cargarDespacho(despacho);
+            try {
+                controller.getClass()
+                        .getMethod("cargarDespacho", Despacho.class)
+                        .invoke(controller, despacho);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("No se pudo cargar el despacho en su controlador.", e);
             }
         });
     }
