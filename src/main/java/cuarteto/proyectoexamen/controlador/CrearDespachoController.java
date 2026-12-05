@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import cuarteto.proyectoexamen.modelo.Cliente;
 import cuarteto.proyectoexamen.modelo.Despacho;
 import cuarteto.proyectoexamen.modelo.DetalleDespacho;
+import cuarteto.proyectoexamen.modelo.Producto;
 import cuarteto.proyectoexamen.repositorio.ClienteRepository;
 import cuarteto.proyectoexamen.repositorio.DespachoRepository;
 import cuarteto.proyectoexamen.repositorio.ProductoRepository;
@@ -112,6 +113,62 @@ public class CrearDespachoController {
 
     @FXML
     private void onAgregarProducto() {
+        // 1. Crear el despacho desde la cabecera si es la primera vez
+        if (despachoActual == null) {
+            try {
+                despachoActual = crearDespachoDesdeCabecera();
+                lblEstado.setText(despachoActual.getEstado().name());
+            } catch (IllegalArgumentException e) {
+                mostrarError(e.getMessage());
+                return;
+            }
+        }
+
+        // 2. Validar cantidad
+        int cantidad;
+        try {
+            cantidad = leerEntero(txtCantidad.getText(), "La cantidad debe ser un número entero.");
+        } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+        if (cantidad <= 0) {
+            mostrarError("La cantidad debe ser mayor que cero.");
+            return;
+        }
+
+        // 3. Validar código de producto
+        String codigo = txtCodigoProducto.getText();
+        if (codigo == null || codigo.isBlank()) {
+            mostrarError("Ingrese el código del producto.");
+            return;
+        }
+
+        // 4. Buscar producto
+        Producto producto;
+        try {
+            producto = productoRepository.buscarPorCodigo(codigo.trim());
+        } catch (ProductoNoEncontradoException e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+
+        // 5. Agregar detalle al despacho
+        try {
+            despachoActual.agregarDetalle(producto, cantidad);
+        } catch (DespachoInvalidoException e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+
+        // 6. Actualizar UI
+        refrescarDetalles();
+        actualizarTotales();
+        txtCodigoProducto.clear();
+        txtCantidad.clear();
+        btnConfirmar.setDisable(false);
+        btnCancelarDespacho.setDisable(false);
+        mostrarExito("Producto agregado: " + producto.getNombre() + " x " + cantidad);
     }
 
     @FXML
