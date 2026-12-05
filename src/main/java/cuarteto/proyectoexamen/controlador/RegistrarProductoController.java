@@ -1,7 +1,7 @@
-package cuarteto.proyectoexamen.controller;
+package cuarteto.proyectoexamen.controlador;
 
 import cuarteto.proyectoexamen.modelo.Producto;
-import cuarteto.proyectoexamen.repository.ProductoRepository;
+import cuarteto.proyectoexamen.repositorio.ProductoRepository;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
