@@ -199,9 +199,6 @@ public class MainController {
         mostrarInfo("Listado actualizado.");
     }
 
-    // ================================================================
-    // BOTONES DEL PANEL DE DESPACHOS
-    // ================================================================
 
     @FXML
     private void onVerDetalleDespacho() {
