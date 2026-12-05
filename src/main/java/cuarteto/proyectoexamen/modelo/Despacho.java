@@ -12,7 +12,7 @@ public class Despacho {
     private String numeroDespacho;
     private LocalDate fecha;
     private Cliente cliente;
-    private List<DetalleDespacho> detalles;
+    private final List<DetalleDespacho> detalles;
     private EstadoDespacho estado;
 
     public Despacho(String numeroDespacho, LocalDate fecha, Cliente cliente) {
@@ -28,7 +28,7 @@ public class Despacho {
     }
 
     public void setNumeroDespacho(String numeroDespacho) {
-        if (numeroDespacho == null || numeroDespacho.isBlank()) {
+        if (numeroDespacho == null || numeroDespacho.isEmpty()) {
             throw new IllegalArgumentException("El número de despacho no puede estar vacío.");
         }
         this.numeroDespacho = numeroDespacho;
@@ -94,7 +94,7 @@ public class Despacho {
         return total;
     }
 
-    public void confirmarDespacho() throws ExcepcionDespachoInvalido, ExcepcionStockInsuficiente{
+    public void confirmarDespacho() throws ExcepcionDespachoInvalido {
         if (estado == EstadoDespacho.CONFIRMADO) {
             throw new ExcepcionDespachoInvalido("El despacho ya está confirmado.");
         }
@@ -116,7 +116,7 @@ public class Despacho {
         estado = EstadoDespacho.CONFIRMADO;
     }
 
-    public void cancelarDespacho() throws ExcepcionDespachoInvalido {
+    public void cancelarDespacho() throws ExcepcionDespachoInvalido{
         if (estado == EstadoDespacho.CONFIRMADO) {
             throw new ExcepcionDespachoInvalido("Un despacho confirmado no puede cancelarse.");
         }

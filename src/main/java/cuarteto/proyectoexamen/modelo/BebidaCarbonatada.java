@@ -31,7 +31,8 @@ public class BebidaCarbonatada  extends Producto{
     }
 
     @Override
-    public void calcularPrecio() {
+    public double calcularPrecio() {
+        return 0;
 
         /*
 Nivel de gasificación	Volúmenes de CO₂	Gramos de CO₂ en 500 ml	Costo insumo industrial
@@ -42,7 +43,7 @@ Intenso (Strong gas) 4.0 - 5.0 vol  ~$15 */
     }
 
     @Override
-    public void obtenerDescripcion() {
-
+    public String obtenerDescripcion() {
+        return  null;
     }
 }

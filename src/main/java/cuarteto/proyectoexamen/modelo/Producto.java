@@ -39,7 +39,10 @@ public abstract class Producto {
 
     public void setNombre(String nombre) {
 
-        this.nombre = nombre.toUpperCase();
+        if (nombre==null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre del producto no puede estar vacio.");
+        }
+        this.nombre = nombre;
     }
 
     public double getPrecioUnitario() {
@@ -76,8 +79,8 @@ public abstract class Producto {
     }
     //metodos abstractos
 
-    public abstract void  calcularPrecio();
-    public abstract void  obtenerDescripcion();
+    public abstract double calcularPrecio();
+    public abstract String  obtenerDescripcion();
 
     //metodos
     public int agregarStock(int cantidad){

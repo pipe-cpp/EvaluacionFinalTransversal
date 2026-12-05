@@ -22,7 +22,7 @@ public class BebidaNatural extends Producto{
         this.porcentajeFruta = porcentajeFruta;
     }
 
-    public boolean isContieneCorservantes() {
+    public boolean isContieneConservantes() {
         return contieneCorservantes;
     }
 
@@ -31,12 +31,12 @@ public class BebidaNatural extends Producto{
     }
 
     @Override
-    public void calcularPrecio() {
-
+    public double calcularPrecio() {
+        return  calcularPrecio();
     }
 
     @Override
-    public void obtenerDescripcion() {
-
+    public String obtenerDescripcion() {
+        return obtenerDescripcion();
     }
 }

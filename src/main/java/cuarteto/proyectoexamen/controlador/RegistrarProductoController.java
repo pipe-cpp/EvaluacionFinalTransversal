@@ -61,7 +61,7 @@ public class RegistrarProductoController {
         txtNombre.setText(producto.getNombre());
         txtPrecio.setText(String.valueOf(producto.getPrecioUnitario()));
         txtStock.setText(String.valueOf(producto.getStock()));
-        txtVolumen.setText(String.valueOf(producto.getVolumenMI()));
+        txtVolumen.setText(String.valueOf(producto.getVolumenMl()));
         if (producto instanceof BebidaCarbonatada bc) {
             txtNivelGasificacion.setText(String.valueOf(bc.getNivelGasificacion()));
             txtSabor.setText(bc.getSabor());
@@ -211,8 +211,8 @@ public class RegistrarProductoController {
         if (origen == null || origen.isBlank()) {
             throw new IllegalArgumentException("Ingrese el origen del agua.");
         }
-        return new AguaEmbotellada(codigo.trim(), nombre.trim(), precio, stock, volumen,
-                tipoAgua, origen.trim());
+        return new AguaEmbotellada(codigo, nombre, precio, stock, volumen,
+                tipoAgua, origen);
     }
 
     private int leerEntero(String texto, String mensajeError) {

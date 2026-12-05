@@ -29,12 +29,13 @@ public class AguaEmbotellada extends Producto{
     }
 
     @Override
-    public void calcularPrecio() {
+    public double calcularPrecio() {
+        return calcularPrecio();
 
     }
 
     @Override
-    public void obtenerDescripcion() {
-
+    public String obtenerDescripcion() {
+        return obtenerDescripcion();
     }
 }
