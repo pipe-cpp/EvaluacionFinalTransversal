@@ -4,7 +4,7 @@ import java.util.List;
 
 import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
 import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
-import cuarteto.proyectoexamen.modelo.Producto;
+
 
 public interface GestionInventario {
 
