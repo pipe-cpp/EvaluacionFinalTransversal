@@ -146,11 +146,11 @@ public class CrearDespachoController {
             return;
         }
 
-        // 4. Buscar producto
+        // buscar producto
         Producto producto;
         try {
             producto = productoRepository.buscarPorCodigo(codigo.trim());
-        } catch (ExceptionProductoNoEncontrado e) {
+        } catch (ExcepcionProductoNoEncontrado e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -158,7 +158,7 @@ public class CrearDespachoController {
         // 5. Agregar detalle al despacho
         try {
             despachoActual.agregarDetalle(producto, cantidad);
-        } catch (ExceptionDespachoInvalido e) {
+        } catch (ExcepcionDespachoInvalido e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -197,10 +197,11 @@ public class CrearDespachoController {
         }
     }
 
+    @FXML
     private void refrescarDetalles() {
         tblDetalles.setItems(FXCollections.observableArrayList(despachoActual.getDetalles()));
     }
-
+    @FXML
     private void actualizarTotales() {
         if (despachoActual == null) {
             lblTotalUnidades.setText("0");
@@ -211,9 +212,7 @@ public class CrearDespachoController {
         lblTotalMonto.setText(formatearMoneda(despachoActual.calcularTotal()));
     }
 
-    private String formatearMoneda(double valor) {
-        return String.format("$%,.0f", valor);
-    }
+    
     @FXML
     private void onEliminarDetalle() {
     }
@@ -231,12 +230,6 @@ public class CrearDespachoController {
     }
 
     private void cargarClientes() {
-    }
-
-    private void refrescarDetalles() {
-    }
-
-    private void actualizarTotales() {
     }
 
     private void mostrarExito(String mensaje) {
