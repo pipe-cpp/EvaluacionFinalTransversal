@@ -1,5 +1,7 @@
 package cuarteto.proyectoexamen.repositorio;
 
+import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoDuplicado;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
 import cuarteto.proyectoexamen.modelo.Producto;
 
 import java.util.ArrayList;
@@ -11,6 +13,16 @@ public class ProductoRepository {
         return new ArrayList<>();
     }
 
-    public void eliminar(String codigo) {
+    public void registrar(Producto producto) throws ExcepcionProductoDuplicado {
+    }
+
+    public void actualizar(Producto producto) throws ExcepcionProductoNoEncontrado {
+    }
+
+    public void eliminar(String codigo) throws ExcepcionProductoNoEncontrado {
+    }
+
+    public Producto buscarPorCodigo(String codigo) throws ExcepcionProductoNoEncontrado {
+        return null;
     }
 }
