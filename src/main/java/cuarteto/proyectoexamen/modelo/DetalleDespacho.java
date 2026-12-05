@@ -1,6 +1,6 @@
 package cuarteto.proyectoexamen.model;
 
-import cuarteto.proyectoexamen.exception.DespachoInvalidoException;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionDespachoInvalido;
 
 public class DetalleDespacho {
 
@@ -53,7 +53,7 @@ public class DetalleDespacho {
 
     public void validarCantidad() throws DespachoInvalidoException {
         if (cantidad <= 0) {
-            throw new DespachoInvalidoException("La cantidad del detalle debe ser mayor que cero.");
+            throw new ExcepcionDespachoInvalidospachoInvalido("La cantidad del detalle debe ser mayor que cero.");
         }
     }
 }
