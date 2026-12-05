@@ -31,7 +31,7 @@ public class MainController {
     private final ProductoRepository productoRepository = new ProductoRepository();
     private final DespachoRepository despachoRepository = new DespachoRepository();
 
-    // Panel productos
+    // panel productos
     @FXML private VBox paneProductos;
     @FXML private TableView<Producto> tblProductos;
     @FXML private TableColumn<Producto, String> colProdCodigo;
@@ -65,7 +65,7 @@ public class MainController {
     @FXML private Button btnBuscar;
     @FXML private Button btnMostrarTodos;
 
-    // Mensajes
+    // mensajes
     @FXML private Label lblMensaje;
 
     @FXML
@@ -82,11 +82,6 @@ public class MainController {
 
         mostrarInfo("Bienvenido. Seleccione una operación.");
     }
-
-    // ================================================================
-    // OPERACIONES DEL MENÚ
-    // ================================================================
-
     @FXML
     private void onRegistrarProducto() {
         abrirModal("registrar-producto-view.fxml", "Registrar Producto", null);
