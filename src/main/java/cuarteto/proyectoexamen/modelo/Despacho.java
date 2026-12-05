@@ -1,7 +1,7 @@
-package cuarteto.proyectoexamen.model;
+package cuarteto.proyectoexamen.modelo;
 
-import cuarteto.proyectoexamen.exception.ExcepcionDespachoInvalido;
-import cuarteto.proyectoexamen.exception.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionDespachoInvalido;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
