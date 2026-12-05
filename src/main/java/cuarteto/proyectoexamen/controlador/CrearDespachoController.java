@@ -20,6 +20,7 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.util.StringConverter;
 
 public class CrearDespachoController {
 
@@ -71,6 +72,10 @@ public class CrearDespachoController {
         colDetSubtotal.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearMoneda(c.getValue().calcularSubtotal())));
         tblDetalles.setPlaceholder(new Label("No hay productos en el despacho."));
+    }
+
+    private String formatearMoneda(double monto) {
+        return String.format("$%,.0f", monto);
     }
 
     private void configurarComboClientes() {
