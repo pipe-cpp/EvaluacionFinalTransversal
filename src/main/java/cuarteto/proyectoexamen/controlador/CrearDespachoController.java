@@ -171,6 +171,30 @@ public class CrearDespachoController {
         mostrarExito("Producto agregado: " + producto.getNombre() + " x " + cantidad);
     }
 
+    private Despacho crearDespachoDesdeCabecera() {
+        String numero = txtNumeroDespacho.getText();
+        if (numero == null || numero.isBlank()) {
+            throw new IllegalArgumentException("Ingrese el número de despacho.");
+        }
+        LocalDate fecha = dpFecha.getValue();
+        if (fecha == null) {
+            throw new IllegalArgumentException("Seleccione una fecha para el despacho.");
+        }
+        Cliente cliente = cbCliente.getValue();
+        if (cliente == null) {
+            throw new IllegalArgumentException("Seleccione un cliente para el despacho.");
+        }
+        return new Despacho(numero.trim(), fecha, cliente);
+    }
+
+    private int leerEntero(String texto, String mensajeError) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
+    }
+
     @FXML
     private void onEliminarDetalle() {
     }
