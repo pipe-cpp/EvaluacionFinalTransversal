@@ -269,7 +269,7 @@ public class CrearDespachoController {
 
         try {
             despachoActual.cancelarDespacho();
-        } catch (ExceptionDespachoInvalido e) {
+        } catch (ExcepcionDespachoInvalido e) {
             mostrarError(e.getMessage());
             return;
         }
