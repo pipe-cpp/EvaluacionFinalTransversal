@@ -233,11 +233,20 @@ public class CrearDespachoController {
     }
 
     private void mostrarExito(String mensaje) {
+        mostrarMensaje(mensaje, "#eef5ec", "#a9cfa1", "#1e4620");
     }
 
     private void mostrarInfo(String mensaje) {
+        mostrarMensaje(mensaje, "#eef3f8", "#a8c1d9", "#1f3a56");
     }
 
     private void mostrarError(String mensaje) {
+        mostrarMensaje(mensaje, "#fbeeee", "#e0a3a3", "#8a1f1f");
     }
-}
+
+    private void mostrarMensaje(String mensaje, String fondo, String borde, String texto) {
+        lblMensaje.setStyle("-fx-padding: 8 10 8 10; -fx-background-color: " + fondo
+                + "; -fx-border-color: " + borde + "; -fx-text-fill: " + texto + ";");
+        lblMensaje.setText(mensaje);
+    }
+    }
