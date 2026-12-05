@@ -2,6 +2,8 @@ package cuarteto.proyectoexamen.controlador;
 
 import java.time.LocalDate;
 
+import cuarteto.proyectoexamen.Excepciones.ExcepcionDespachoInvalido;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
 import cuarteto.proyectoexamen.modelo.Cliente;
 import cuarteto.proyectoexamen.modelo.Despacho;
 import cuarteto.proyectoexamen.modelo.DetalleDespacho;
@@ -148,7 +150,7 @@ public class CrearDespachoController {
         Producto producto;
         try {
             producto = productoRepository.buscarPorCodigo(codigo.trim());
-        } catch (ProductoNoEncontradoException e) {
+        } catch (ExceptionProductoNoEncontrado e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -156,7 +158,7 @@ public class CrearDespachoController {
         // 5. Agregar detalle al despacho
         try {
             despachoActual.agregarDetalle(producto, cantidad);
-        } catch (DespachoInvalidoException e) {
+        } catch (ExceptionDespachoInvalido e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -195,6 +197,23 @@ public class CrearDespachoController {
         }
     }
 
+    private void refrescarDetalles() {
+        tblDetalles.setItems(FXCollections.observableArrayList(despachoActual.getDetalles()));
+    }
+
+    private void actualizarTotales() {
+        if (despachoActual == null) {
+            lblTotalUnidades.setText("0");
+            lblTotalMonto.setText("$0");
+            return;
+        }
+        lblTotalUnidades.setText(String.valueOf(despachoActual.calcularTotalUnidades()));
+        lblTotalMonto.setText(formatearMoneda(despachoActual.calcularTotal()));
+    }
+
+    private String formatearMoneda(double valor) {
+        return String.format("$%,.0f", valor);
+    }
     @FXML
     private void onEliminarDetalle() {
     }
