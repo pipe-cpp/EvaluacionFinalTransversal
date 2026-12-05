@@ -10,4 +10,10 @@ public class DespachoRepository {
     public List<Despacho> obtenerTodos() {
         return new ArrayList<>();
     }
+
+    public void registrar(Despacho despacho) {
+    }
+
+    public void actualizar(Despacho despacho) {
+    }
 }
