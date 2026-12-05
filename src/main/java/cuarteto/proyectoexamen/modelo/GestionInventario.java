@@ -1,4 +1,4 @@
-package cuarteto.proyectoexamen.interfaces;
+package cuarteto.proyectoexamen.modelo;
 
 import java.util.List;
 
