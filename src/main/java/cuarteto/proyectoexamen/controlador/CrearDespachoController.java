@@ -246,7 +246,7 @@ public class CrearDespachoController {
         bloquearEdicion();
         mostrarExito("Despacho " + despachoActual.getNumeroDespacho() + " confirmado correctamente.");
     }
-    
+
     private void bloquearEdicion() {
         txtNumeroDespacho.setDisable(true);
         dpFecha.setDisable(true);
@@ -261,7 +261,22 @@ public class CrearDespachoController {
 
     @FXML
     private void onCancelarDespacho() {
-    }
+        if (despachoActual == null) {
+            mostrarError("No hay un despacho para cancelar.");
+            return;
+        }
+
+        try {
+            despachoActual.cancelarDespacho();
+        } catch (ExceptionDespachoInvalido e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+
+        lblEstado.setText(despachoActual.getEstado().name());
+        bloquearEdicion();
+        mostrarExito("Despacho " + despachoActual.getNumeroDespacho() + " cancelado.");
+}
 
     @FXML
     private void onCerrar() {
