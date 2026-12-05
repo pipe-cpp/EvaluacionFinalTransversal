@@ -64,7 +64,7 @@ public class Despacho {
         return estado;
     }
 
-    public void agregarDetalle(Producto producto, int cantidad) throws DespachoInvalidoException {
+    public void agregarDetalle(Producto producto, int cantidad) throws ExcepcionDespachoInvalido {
         if (estado != EstadoDespacho.PENDIENTE) {
             throw new ExcepcionDespachoInvalido("Solo se pueden agregar productos a un despacho pendiente.");
         }
@@ -94,12 +94,12 @@ public class Despacho {
         return total;
     }
 
-    public void confirmarDespacho() throws DespachoInvalidoException, StockInsuficienteException {
+    public void confirmarDespacho() throws ExcepcionDespachoInvalido, ExcepcionStockInsuficiente{
         if (estado == EstadoDespacho.CONFIRMADO) {
-            throw new DespachoInvalidoException("El despacho ya está confirmado.");
+            throw new ExcepcionDespachoInvalido("El despacho ya está confirmado.");
         }
         if (estado == EstadoDespacho.CANCELADO) {
-            throw new DespachoInvalidoException("Un despacho cancelado no puede confirmarse.");
+            throw new ExcepcionDespachoInvalido("Un despacho cancelado no puede confirmarse.");
         }
         if (detalles.isEmpty()) {
             throw new ExcepcionDespachoInvalido("El despacho debe contener al menos un producto.");
@@ -116,12 +116,12 @@ public class Despacho {
         estado = EstadoDespacho.CONFIRMADO;
     }
 
-    public void cancelarDespacho() throws DespachoInvalidoException {
+    public void cancelarDespacho() throws ExcepcionDespachoInvalido {
         if (estado == EstadoDespacho.CONFIRMADO) {
-            throw new DespachoInvalidoException("Un despacho confirmado no puede cancelarse.");
+            throw new ExcepcionDespachoInvalido("Un despacho confirmado no puede cancelarse.");
         }
         if (estado == EstadoDespacho.CANCELADO) {
-            throw new DespachoInvalidoException("El despacho ya está cancelado.");
+            throw new ExcepcionDespachoInvalido("El despacho ya está cancelado.");
         }
         estado = EstadoDespacho.CANCELADO;
     }
