@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cuarteto.proyectoexamen.controller.MainController"
+            prefWidth="1000.0" prefHeight="700.0">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <padding>
+                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
+            </padding>
+            <Label text="Embotelladora Los Andes"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblUsuario" text="Sistema de gestión"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="6.0">
+            <padding>
+                <Insets top="12.0" right="8.0" bottom="12.0" left="8.0"/>
+            </padding>
+            <Label text="OPERACIONES" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+            <Button text="1. Registrar productos" maxWidth="Infinity" onAction="#onRegistrarProducto"/>
+            <Button text="2. Listar productos" maxWidth="Infinity" onAction="#onListarProductos"/>
+            <Button text="3. Registrar producción" maxWidth="Infinity" onAction="#onRegistrarProduccion"/>
+            <Button text="4. Consultar inventario" maxWidth="Infinity" onAction="#onConsultarInventario"/>
+            <Button text="5. Crear despacho" maxWidth="Infinity" onAction="#onCrearDespacho"/>
+            <Button text="6. Agregar productos a despacho" maxWidth="Infinity" onAction="#onAgregarProductosDespacho"/>
+            <Button text="7. Confirmar despacho" maxWidth="Infinity" onAction="#onConfirmarDespacho"/>
+            <Button text="8. Historial de despachos" maxWidth="Infinity" onAction="#onHistorialDespachos"/>
+            <Button text="9. Detalle de un despacho" maxWidth="Infinity" onAction="#onDetalleDespacho"/>
+            <Button text="10. Salir" maxWidth="Infinity" onAction="#onSalir"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+            </padding>
+
+            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                <Label text="Buscar en inventario:"/>
+                <TextField fx:id="txtBuscar" prefWidth="220.0" disable="true"/>
+                <Button fx:id="btnBuscar" text="Buscar" onAction="#onBuscar" disable="true"/>
+                <Button fx:id="btnMostrarTodos" text="Mostrar todos" onAction="#onMostrarTodos" disable="true"/>
+            </HBox>
+
+            <StackPane VBox.vgrow="ALWAYS">
+
+                <VBox fx:id="paneProductos" spacing="6.0" visible="false" managed="false">
+                    <Label text="Productos" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    <TableView fx:id="tblProductos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colProdCodigo" text="Código" prefWidth="100"/>
+                            <TableColumn fx:id="colProdNombre" text="Nombre" prefWidth="180"/>
+                            <TableColumn fx:id="colProdTipo" text="Tipo" prefWidth="120"/>
+                            <TableColumn fx:id="colProdPrecio" text="Precio" prefWidth="100"/>
+                            <TableColumn fx:id="colProdStock" text="Stock" prefWidth="80"/>
+                            <TableColumn fx:id="colProdVolumen" text="Volumen (ml)" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                        <Button fx:id="btnEditarProducto" text="Editar" onAction="#onEditarProducto"/>
+                        <Button fx:id="btnEliminarProducto" text="Eliminar" onAction="#onEliminarProducto"/>
+                        <Button fx:id="btnRefrescarProductos" text="Refrescar" onAction="#onRefrescarProductos"/>
+                    </HBox>
+                </VBox>
+
+                <VBox fx:id="paneDespachos" spacing="6.0" visible="false" managed="false">
+                    <Label text="Historial de despachos" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    <TableView fx:id="tblDespachos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colDespNumero" text="Número" prefWidth="100"/>
+                            <TableColumn fx:id="colDespFecha" text="Fecha" prefWidth="100"/>
+                            <TableColumn fx:id="colDespCliente" text="Cliente" prefWidth="180"/>
+                            <TableColumn fx:id="colDespEstado" text="Estado" prefWidth="100"/>
+                            <TableColumn fx:id="colDespUnidades" text="Total unidades" prefWidth="120"/>
+                            <TableColumn fx:id="colDespMonto" text="Total monto" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                        <Button fx:id="btnVerDetalleDespacho" text="Ver detalle" onAction="#onVerDetalleDespacho"/>
+                        <Button fx:id="btnRefrescarDespachos" text="Refrescar" onAction="#onRefrescarDespachos"/>
+                    </HBox>
+                </VBox>
+
+                <VBox fx:id="paneInventario" spacing="6.0" visible="false" managed="false">
+                    <Label text="Inventario" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    <TableView fx:id="tblInventario" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colInvCodigo" text="Código" prefWidth="100"/>
+                            <TableColumn fx:id="colInvNombre" text="Nombre" prefWidth="180"/>
+                            <TableColumn fx:id="colInvTipo" text="Tipo" prefWidth="120"/>
+                            <TableColumn fx:id="colInvStock" text="Stock" prefWidth="80"/>
+                            <TableColumn fx:id="colInvPrecio" text="Precio" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                        <Button fx:id="btnRefrescarInventario" text="Refrescar" onAction="#onRefrescarInventario"/>
+                    </HBox>
+                </VBox>
+
+            </StackPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="8.0" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="8.0" right="16.0" bottom="8.0" left="16.0"/>
+            </padding>
+            <Label fx:id="lblMensaje" text="Listo"/>
+        </HBox>
+    </bottom>
+</BorderPane>
