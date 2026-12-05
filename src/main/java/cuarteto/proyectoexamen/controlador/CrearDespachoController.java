@@ -3,7 +3,7 @@ package cuarteto.proyectoexamen.controlador;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
-
+import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
 import cuarteto.proyectoexamen.Excepciones.ExcepcionDespachoInvalido;
 import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
 import cuarteto.proyectoexamen.modelo.Cliente;
@@ -225,10 +225,10 @@ public class CrearDespachoController {
 
         try {
             despachoActual.confirmarDespacho();
-        } catch (ExceptionStockInsuficiente e) {
+        } catch (ExcepcionStockInsuficiente e) {
             mostrarError(e.getMessage());
             return;
-        } catch (ExceptionDespachoInvalido e) {
+        } catch (ExcepcionDespachoInvalido e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -245,6 +245,18 @@ public class CrearDespachoController {
         lblEstado.setText(despachoActual.getEstado().name());
         bloquearEdicion();
         mostrarExito("Despacho " + despachoActual.getNumeroDespacho() + " confirmado correctamente.");
+    }
+    
+    private void bloquearEdicion() {
+        txtNumeroDespacho.setDisable(true);
+        dpFecha.setDisable(true);
+        cbCliente.setDisable(true);
+        txtCodigoProducto.setDisable(true);
+        txtCantidad.setDisable(true);
+        btnAgregarProducto.setDisable(true);
+        btnEliminarDetalle.setDisable(true);
+        btnConfirmar.setDisable(true);
+        btnCancelarDespacho.setDisable(true);
     }
 
     @FXML
@@ -272,4 +284,4 @@ public class CrearDespachoController {
                 + "; -fx-border-color: " + borde + "; -fx-text-fill: " + texto + ";");
         lblMensaje.setText(mensaje);
     }
-    }
+}
