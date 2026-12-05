@@ -1,6 +1,6 @@
 package cuarteto.proyectoexamen.controller;
 
-import cuarteto.proyectoexamen.model.Producto;
+import cuarteto.proyectoexamen.modelo.Producto;
 import cuarteto.proyectoexamen.repository.ProductoRepository;
 
 import javafx.fxml.FXML;
