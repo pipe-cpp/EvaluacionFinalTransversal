@@ -229,9 +229,6 @@ public class CrearDespachoController {
     private void onCerrar() {
     }
 
-    private void cargarClientes() {
-    }
-
     private void mostrarExito(String mensaje) {
         mostrarMensaje(mensaje, "#eef5ec", "#a9cfa1", "#1e4620");
     }
