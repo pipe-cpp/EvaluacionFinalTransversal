@@ -1,6 +1,8 @@
 package cuarteto.proyectoexamen.controlador;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 import cuarteto.proyectoexamen.Excepciones.ExcepcionDespachoInvalido;
 import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
@@ -126,7 +128,7 @@ public class CrearDespachoController {
             }
         }
 
-        // 2. Validar cantidad
+        // validar cantidad
         int cantidad;
         try {
             cantidad = leerEntero(txtCantidad.getText(), "La cantidad debe ser un número entero.");
@@ -139,7 +141,7 @@ public class CrearDespachoController {
             return;
         }
 
-        // 3. Validar código de producto
+        // validar código de producto
         String codigo = txtCodigoProducto.getText();
         if (codigo == null || codigo.isBlank()) {
             mostrarError("Ingrese el código del producto.");
@@ -163,7 +165,7 @@ public class CrearDespachoController {
             return;
         }
 
-        // 6. Actualizar UI
+        // actualizar
         refrescarDetalles();
         actualizarTotales();
         txtCodigoProducto.clear();
@@ -213,12 +215,36 @@ public class CrearDespachoController {
     }
 
     
-    @FXML
-    private void onEliminarDetalle() {
-    }
 
     @FXML
     private void onConfirmarDespacho() {
+        if (despachoActual == null) {
+            mostrarError("No hay un despacho para confirmar.");
+            return;
+        }
+
+        try {
+            despachoActual.confirmarDespacho();
+        } catch (ExceptionStockInsuficiente e) {
+            mostrarError(e.getMessage());
+            return;
+        } catch (ExceptionDespachoInvalido e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+
+        despachoRepository.registrar(despachoActual);
+        Set<Producto> afectados = new HashSet<>();
+        for (DetalleDespacho detalle : despachoActual.getDetalles()) {
+            afectados.add(detalle.getProducto());
+        }
+        for (Producto producto : afectados) {
+            productoRepository.actualizar(producto);
+        }
+
+        lblEstado.setText(despachoActual.getEstado().name());
+        bloquearEdicion();
+        mostrarExito("Despacho " + despachoActual.getNumeroDespacho() + " confirmado correctamente.");
     }
 
     @FXML
