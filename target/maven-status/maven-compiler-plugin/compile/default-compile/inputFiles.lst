@@ -4,7 +4,11 @@
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/Excepciones/ExcepcionProductoNoEncontrado.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/Excepciones/ExcepcionStockInsuficiente.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/conexion/ConexionBD.java
-/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/controlador/Controller.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/controlador/CrearDespachoController.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/controlador/DetalleDespachoController.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/controlador/MainController.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/controlador/RegistrarProduccionController.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/controlador/RegistrarProductoController.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/AguaEmbotellada.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/BebidaCarbonatada.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/BebidaNatural.java
@@ -12,6 +16,9 @@
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/Despacho.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/DetalleDespacho.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/EstadoDespacho.java
-/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/GestionInventario.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/Gestionable.java
 /workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/modelo/Producto.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/repositorio/ClienteRepository.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/repositorio/DespachoRepository.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/repositorio/GestionInventario.java
+/workspaces/EvaluacionFinalTransversal/src/main/java/cuarteto/proyectoexamen/repositorio/ProductoRepository.java
