@@ -365,12 +365,8 @@ public class MainController {
 
     private void abrirDetalleDespacho(Despacho despacho) {
         abrirModal("detalle-despacho-view.fxml", "Detalle del Despacho", controller -> {
-            try {
-                controller.getClass()
-                        .getMethod("cargarDespacho", Despacho.class)
-                        .invoke(controller, despacho);
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException("No se pudo cargar el despacho en su controlador.", e);
+            if (controller instanceof DetalleDespachoController) {
+                ((DetalleDespachoController) controller).cargarDespacho(despacho);
             }
         });
     }
