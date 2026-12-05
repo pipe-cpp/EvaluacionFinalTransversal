@@ -152,10 +152,6 @@ public class MainController {
         Platform.exit();
     }
 
-    // ================================================================
-    // BOTONES DEL PANEL DE PRODUCTOS
-    // ================================================================
-
     @FXML
     private void onEditarProducto() {
         Producto p = tblProductos.getSelectionModel().getSelectedItem();
@@ -222,10 +218,6 @@ public class MainController {
         refrescarDespachos();
         mostrarInfo("Historial actualizado.");
     }
-
-    // ================================================================
-    // BOTONES DEL PANEL DE INVENTARIO
-    // ================================================================
 
     @FXML
     private void onBuscar() {
@@ -294,10 +286,6 @@ public class MainController {
         tblInventario.setPlaceholder(new Label("No hay productos en inventario."));
     }
 
-    // ================================================================
-    // MOSTRAR / OCULTAR PANELES
-    // ================================================================
-
     private void mostrarPane(String nombre) {
         boolean prod = "productos".equals(nombre);
         boolean desp = "despachos".equals(nombre);
@@ -315,11 +303,7 @@ public class MainController {
         btnMostrarTodos.setDisable(!inv);
     }
 
-    // ================================================================
-    // CARGA DE DATOS
-    // ================================================================
-
-    private void refrescarProductos() {
+      private void refrescarProductos() {
         tblProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
     }
 
@@ -330,10 +314,6 @@ public class MainController {
     private void refrescarInventario() {
         tblInventario.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
     }
-
-    // ================================================================
-    // NAVEGACIÓN MULTI-VENTANA
-    // ================================================================
 
     @FunctionalInterface
     private interface ConfiguradorController {
@@ -365,10 +345,6 @@ public class MainController {
             }
         });
     }
-
-    // ================================================================
-    // APOYO
-    // ================================================================
 
     private String formatearMoneda(double valor) {
         return String.format("$%,.0f", valor);
