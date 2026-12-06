@@ -12,6 +12,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -82,11 +83,26 @@ public class MainController {
 
         mostrarInfo("Bienvenido. Seleccione una operación.");
     }
+
     @FXML
     private void onRegistrarProducto() {
-        abrirModal("registrar-producto-view.fxml", "Registrar Producto", null);
-        refrescarProductos();
-        refrescarInventario();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/cuarteto/proyectoexamen/view/registrar-producto-view.fxml"));
+            Parent raiz = loader.load();
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Registrar Producto");
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.initOwner(lblMensaje.getScene().getWindow());
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            refrescarProductos();
+            refrescarInventario();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -98,9 +114,23 @@ public class MainController {
 
     @FXML
     private void onRegistrarProduccion() {
-        abrirModal("registrar-produccion-view.fxml", "Registrar Producción", null);
-        refrescarProductos();
-        refrescarInventario();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/cuarteto/proyectoexamen/view/registrar-produccion-view.fxml"));
+            Parent raiz = loader.load();
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Registrar Producción");
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.initOwner(lblMensaje.getScene().getWindow());
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            refrescarProductos();
+            refrescarInventario();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -113,26 +143,17 @@ public class MainController {
 
     @FXML
     private void onCrearDespacho() {
-        abrirModal("crear-despacho-view.fxml", "Gestionar Despacho", null);
-        refrescarDespachos();
-        refrescarProductos();
-        refrescarInventario();
+        abrirVentanaDespacho("Gestionar Despacho");
     }
 
     @FXML
     private void onAgregarProductosDespacho() {
-        abrirModal("crear-despacho-view.fxml", "Agregar Productos a Despacho", null);
-        refrescarDespachos();
-        refrescarProductos();
-        refrescarInventario();
+        abrirVentanaDespacho("Agregar Productos a Despacho");
     }
 
     @FXML
     private void onConfirmarDespacho() {
-        abrirModal("crear-despacho-view.fxml", "Confirmar Despacho", null);
-        refrescarDespachos();
-        refrescarProductos();
-        refrescarInventario();
+        abrirVentanaDespacho("Confirmar Despacho");
     }
 
     @FXML
@@ -159,13 +180,26 @@ public class MainController {
             mostrarError("Seleccione un producto para editar.");
             return;
         }
-        abrirModal("registrar-producto-view.fxml", "Editar Producto", controller -> {
-            if (controller instanceof RegistrarProductoController) {
-                ((RegistrarProductoController) controller).configurar(p);
-            }
-        });
-        refrescarProductos();
-        refrescarInventario();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/cuarteto/proyectoexamen/view/registrar-producto-view.fxml"));
+            Parent raiz = loader.load();
+
+            RegistrarProductoController ctrl = loader.getController();
+            ctrl.configurar(p);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Editar Producto");
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.initOwner(lblMensaje.getScene().getWindow());
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            refrescarProductos();
+            refrescarInventario();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -199,7 +233,6 @@ public class MainController {
         mostrarInfo("Listado actualizado.");
     }
 
-
     @FXML
     private void onVerDetalleDespacho() {
         Despacho d = tblDespachos.getSelectionModel().getSelectedItem();
@@ -207,7 +240,23 @@ public class MainController {
             mostrarError("Seleccione un despacho para ver su detalle.");
             return;
         }
-        abrirDetalleDespacho(d);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/cuarteto/proyectoexamen/view/detalle-despacho-view.fxml"));
+            Parent raiz = loader.load();
+
+            DetalleDespachoController ctrl = loader.getController();
+            ctrl.cargarDespacho(d);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Detalle del Despacho");
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.initOwner(lblMensaje.getScene().getWindow());
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -308,35 +357,25 @@ public class MainController {
         tblInventario.setItems(FXCollections.observableArrayList(productoRepository.listarProductos()));
     }
 
-    @FunctionalInterface
-    private interface ConfiguradorController {
-        void configurar(Object controller);
-    }
-
-    private void abrirModal(String fxml, String titulo, ConfiguradorController configurador) {
+    private void abrirVentanaDespacho(String titulo) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/cuarteto/proyectoexamen/view/" + fxml));
-            Scene scene = new Scene(loader.load());
-            if (configurador != null) {
-                configurador.configurar(loader.getController());
-            }
-            Stage stage = new Stage();
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setTitle(titulo);
-            stage.setScene(scene);
-            stage.showAndWait();
+                    "/cuarteto/proyectoexamen/view/crear-despacho-view.fxml"));
+            Parent raiz = loader.load();
+
+            Stage ventana = new Stage();
+            ventana.setTitle(titulo);
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.initOwner(lblMensaje.getScene().getWindow());
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            refrescarDespachos();
+            refrescarProductos();
+            refrescarInventario();
         } catch (IOException e) {
             mostrarError("No se pudo abrir la ventana: " + e.getMessage());
         }
-    }
-
-    private void abrirDetalleDespacho(Despacho despacho) {
-        abrirModal("detalle-despacho-view.fxml", "Detalle del Despacho", controller -> {
-            if (controller instanceof DetalleDespachoController) {
-                ((DetalleDespachoController) controller).cargarDespacho(despacho);
-            }
-        });
     }
 
     private String formatearMoneda(double valor) {
