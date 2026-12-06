@@ -1,5 +1,4 @@
 package cuarteto.proyectoexamen.repositorio;
-
 import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoDuplicado;
 import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
 import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
@@ -11,6 +10,8 @@ import java.util.List;
 public class ProductoRepository implements GestionInventario {
 
     public List<Producto> obtenerTodos() {
+
+
         return new ArrayList<>();
     }
 
