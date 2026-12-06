@@ -33,13 +33,14 @@ public class RegistrarProductoController {
     @FXML private TextField txtNombre;
     @FXML private TextField txtPrecio;
     @FXML private TextField txtStock;
-    @FXML private TextField txtVolumen;
+    @FXML private ComboBox<Integer> cbVolumen;
     @FXML private TextField txtNivelGasificacion;
     @FXML private TextField txtSabor;
     @FXML private TextField txtPorcentajeFruta;
     @FXML private CheckBox chkConservantes;
     @FXML private ComboBox<String> cbTipoAgua;
     @FXML private TextField txtOrigen;
+    @FXML private Label lblPrecioCalculado;
     @FXML private Button btnRegistrar;
     @FXML private Button btnCancelar;
     @FXML private Label lblMensaje;
@@ -48,6 +49,8 @@ public class RegistrarProductoController {
     private void initialize() {
         configurarComboTipos();
         configurarComboTipoAgua();
+        configurarComboVolumen();
+        configurarListenersPrecio();
         limpiarFormulario();
         mostrarInfo("Complete los datos del producto.");
     }
@@ -61,7 +64,7 @@ public class RegistrarProductoController {
         txtNombre.setText(producto.getNombre());
         txtPrecio.setText(String.valueOf(producto.getPrecioUnitario()));
         txtStock.setText(String.valueOf(producto.getStock()));
-        txtVolumen.setText(String.valueOf(producto.getVolumenMl()));
+        cbVolumen.setValue(producto.getVolumenMl());
         if (producto instanceof BebidaCarbonatada bc) {
             txtNivelGasificacion.setText(String.valueOf(bc.getNivelGasificacion()));
             txtSabor.setText(bc.getSabor());
@@ -75,6 +78,7 @@ public class RegistrarProductoController {
         lblTitulo.setText("Editar Producto");
         btnRegistrar.setText("Guardar cambios");
         btnCancelar.setDisable(false);
+        actualizarPrecioCalculado();
         mostrarInfo("Editando " + producto.getNombre() + ". Modifique los datos y guarde los cambios.");
     }
 
@@ -125,6 +129,22 @@ public class RegistrarProductoController {
                 "purificada", "mineral", "saborizada"));
     }
 
+    private void configurarComboVolumen() {
+        cbVolumen.setItems(FXCollections.observableArrayList(
+                350, 500, 1000, 1500, 2000, 3000));
+    }
+
+    private void configurarListenersPrecio() {
+        cbVolumen.valueProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+        txtPrecio.textProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+        txtNivelGasificacion.textProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+        txtSabor.textProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+        txtPorcentajeFruta.textProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+        chkConservantes.selectedProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+        cbTipoAgua.valueProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+        txtOrigen.textProperty().addListener((obs, a, b) -> actualizarPrecioCalculado());
+    }
+
     private void actualizarCamposPorTipo() {
         String tipo = cbTipo.getValue();
         boolean esCarbonatada = TIPO_CARBONATADA.equals(tipo);
@@ -136,6 +156,16 @@ public class RegistrarProductoController {
         chkConservantes.setDisable(!esNatural);
         cbTipoAgua.setDisable(!esAgua);
         txtOrigen.setDisable(!esAgua);
+        actualizarPrecioCalculado();
+    }
+
+    private void actualizarPrecioCalculado() {
+        try {
+            Producto temporal = crearDesdeFormulario();
+            lblPrecioCalculado.setText(formatearMoneda(temporal.calcularPrecio()));
+        } catch (IllegalArgumentException e) {
+            lblPrecioCalculado.setText("-");
+        }
     }
 
     private void limpiarFormulario() {
@@ -147,13 +177,14 @@ public class RegistrarProductoController {
         txtNombre.clear();
         txtPrecio.clear();
         txtStock.clear();
-        txtVolumen.clear();
+        cbVolumen.setValue(null);
         txtNivelGasificacion.clear();
         txtSabor.clear();
         txtPorcentajeFruta.clear();
         chkConservantes.setSelected(false);
         cbTipoAgua.setValue(null);
         txtOrigen.clear();
+        lblPrecioCalculado.setText("-");
         lblTitulo.setText("Registrar Producto");
         btnRegistrar.setText("Registrar");
         btnCancelar.setDisable(true);
@@ -181,9 +212,9 @@ public class RegistrarProductoController {
         if (stock < 0) {
             throw new IllegalArgumentException("El stock inicial no puede ser negativo.");
         }
-        int volumen = leerEntero(txtVolumen.getText(), "El volumen debe ser un número entero.");
-        if (volumen <= 0) {
-            throw new IllegalArgumentException("El volumen debe ser mayor que cero.");
+        Integer volumen = cbVolumen.getValue();
+        if (volumen == null) {
+            throw new IllegalArgumentException("Seleccione un volumen para el producto.");
         }
 
         if (TIPO_CARBONATADA.equals(tipo)) {
@@ -211,8 +242,8 @@ public class RegistrarProductoController {
         if (origen == null || origen.isBlank()) {
             throw new IllegalArgumentException("Ingrese el origen del agua.");
         }
-        return new AguaEmbotellada(codigo, nombre, precio, stock, volumen,
-                tipoAgua, origen);
+        return new AguaEmbotellada(codigo.trim(), nombre.trim(), precio, stock, volumen,
+                tipoAgua, origen.trim());
     }
 
     private int leerEntero(String texto, String mensajeError) {
@@ -239,6 +270,10 @@ public class RegistrarProductoController {
             return TIPO_NATURAL;
         }
         return TIPO_AGUA;
+    }
+
+    private String formatearMoneda(double valor) {
+        return String.format("$%,.0f", valor);
     }
 
     private void mostrarExito(String mensaje) {
