@@ -19,6 +19,9 @@ public class BebidaCarbonatada  extends Producto{
     }
 
     public void setNivelGasificacion(double nivelGasificacion) {
+        if (nivelGasificacion < 0) {
+            throw new IllegalArgumentException("El nivel de Gasificación debe ser mayor que 0.");
+        }
         this.nivelGasificacion = nivelGasificacion;
     }
 
@@ -27,19 +30,35 @@ public class BebidaCarbonatada  extends Producto{
     }
 
     public void setSabor(String sabor) {
+        if (sabor == null || sabor.isBlank()) {throw new IllegalArgumentException("El sabor del producto no puede estar vacío.");
+        }
         this.sabor = sabor;
     }
 
     @Override
     public double calcularPrecio() {
-        return 0;
+        double gas = getNivelGasificacion();
+        int ml = getVolumenMl();
+        double recargo = 0;
+        double precio = getPrecioUnitario();
+
 
         /*
-Nivel de gasificación	Volúmenes de CO₂	Gramos de CO₂ en 500 ml	Costo insumo industrial
-Suave (Light gas)	1,5 – 2,0 vol	~1,5 – 2,0 g	~$5
-Estándar (Refresco)	2,5 – 3,5 vol	~2,5 – 3,4 g	~$10
-Intenso (Strong gas) 4.0 - 5.0 vol  ~$15 */
+            Formato de botella	Gas suave (1,5 – 2,0 vol)	Gas estándar (2,5 – 3,5 vol)	Gas intensa (4,0 – 4,5 vol)
+            1 litro (Doméstica)		          $150		    		$210			                	$270          =
+            calculo de tarifa por ml app.     $0.15                 $0.21                               $0.27
 
+            */
+        if(gas>0 && gas<=2.0){ //Gas = suave
+            recargo += ml * 0.15;}
+        else if(gas>2.0 && gas<=4.0){
+            recargo += ml * 0.21;}
+        else if(gas>4.0 && gas<=6.0){
+            recargo += ml * 0.27;}
+        else{
+            System.out.println("nivel de gas fuera de los estándares de la empresa.");}
+
+        return precio + recargo;
     }
 
     @Override
