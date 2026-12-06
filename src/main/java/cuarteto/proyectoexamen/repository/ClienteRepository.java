@@ -1,10 +1,6 @@
 package cuarteto.proyectoexamen.repository;
 
-<<<<<<< HEAD
-import cuarteto.proyectoexamen.connection.ConexionBD;
-=======
 import cuarteto.proyectoexamen.conection.ConexionBD;
->>>>>>> bda46e9 (a)
 import cuarteto.proyectoexamen.model.Cliente;
 
 import java.sql.Connection;
