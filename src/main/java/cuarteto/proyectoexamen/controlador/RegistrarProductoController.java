@@ -276,10 +276,6 @@ public class RegistrarProductoController {
         return String.format("$%,.0f", valor);
     }
 
-    private void mostrarExito(String mensaje) {
-        mostrarMensaje(mensaje, "#eef5ec", "#a9cfa1", "#1e4620");
-    }
-
     private void mostrarInfo(String mensaje) {
         mostrarMensaje(mensaje, "#eef3f8", "#a8c1d9", "#1f3a56");
     }
