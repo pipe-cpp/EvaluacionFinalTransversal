@@ -25,10 +25,6 @@ public class ProductoRepository implements GestionInventario, Gestionable {
     private static final String TIPO_NATURAL = "NATURAL";
     private static final String TIPO_AGUA = "AGUA";
 
-    // ================================================================
-    // LISTAR / BUSCAR
-    // ================================================================
-
     public ArrayList<Producto> obtenerTodos() {
         String sql = "SELECT * FROM productos ORDER BY codigo";
         ArrayList<Producto> productos = new ArrayList<>();
@@ -65,10 +61,7 @@ public class ProductoRepository implements GestionInventario, Gestionable {
         }
     }
 
-    // ================================================================
-    // CRUD (Gestionable)
-    // ================================================================
-
+   
     @Override
     public void registrar(Producto producto) throws ProductoDuplicadoException {
         String sql = "INSERT INTO productos "
@@ -203,10 +196,7 @@ public class ProductoRepository implements GestionInventario, Gestionable {
         }
     }
 
-    // ================================================================
-    // INVENTARIO (GestionInventario)
-    // ================================================================
-
+  
     @Override
     public List<Producto> listarProductos() {
         return obtenerTodos();
@@ -283,10 +273,6 @@ public class ProductoRepository implements GestionInventario, Gestionable {
     public int consultarStock(String codigo) throws ProductoNoEncontradoException {
         return buscarPorCodigo(codigo).getStock();
     }
-
-    // ================================================================
-    // MAPEO ResultSet → Producto
-    // ================================================================
 
     private static Producto mapear(ResultSet rs) throws SQLException {
         String tipo = rs.getString("tipo");
