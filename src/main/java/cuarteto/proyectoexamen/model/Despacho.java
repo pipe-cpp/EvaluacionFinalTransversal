@@ -142,6 +142,4 @@ public class Despacho {
         estado = EstadoDespacho.CANCELADO;
     }
 
-    public void reconstruir(EstadoDespacho estado, List<DetalleDespacho> detalles) {
-    }
 }

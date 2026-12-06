@@ -281,12 +281,6 @@ public class ProductoRepository implements GestionInventario, Gestionable {
         int stock = rs.getInt("stock");
         int volumen_ml = rs.getInt("volumen_ml");
         String tipo = rs.getString("tipo");
-        double nivel_gasificado= rs.getDouble("nivel_gasificado");
-        String sabor = rs.getString("sabor");
-        double porcentaje_fruta = rs.getDouble("porcentaje_fruta");
-        boolean contiene_conservantes = rs.getBoolean("contiene_conservantes");
-        String tipo_agua = rs.getString("tipo_agua");
-        String   origen = rs.getString("origen");
 
         switch (tipo) {
             case TIPO_CARBONATADA:
