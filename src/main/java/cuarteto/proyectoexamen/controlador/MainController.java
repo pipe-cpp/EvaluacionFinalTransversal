@@ -297,7 +297,7 @@ public class MainController {
     }
 
       private void refrescarProductos() {
-        tblProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        tblProductos.setItems(FXCollections.observableArrayList(productoRepository.listarProductos()));
     }
 
     private void refrescarDespachos() {
@@ -305,7 +305,7 @@ public class MainController {
     }
 
     private void refrescarInventario() {
-        tblInventario.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        tblInventario.setItems(FXCollections.observableArrayList(productoRepository.listarProductos()));
     }
 
     @FunctionalInterface
