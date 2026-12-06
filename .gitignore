@@ -1,0 +1,17 @@
+# Salida de compilación de Maven
+target/
+
+# Archivos temporales de Office (bloqueo mientras el documento está abierto)
+~$*
+
+# Configuración local de IDEs
+.idea/
+*.iml
+.vscode/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

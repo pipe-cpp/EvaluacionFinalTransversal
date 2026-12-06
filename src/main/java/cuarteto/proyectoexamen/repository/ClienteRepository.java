@@ -1,6 +1,7 @@
-package cuarteto.proyectoexamen.repositorio;
+package cuarteto.proyectoexamen.repository;
 
-import cuarteto.proyectoexamen.modelo.Cliente;
+import cuarteto.proyectoexamen.connection.ConexionBD;
+import cuarteto.proyectoexamen.model.Cliente;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,7 +16,7 @@ public class ClienteRepository {
         List<Cliente> clientes = new ArrayList<>();
         String sql = "SELECT rut, nombre, direccion, telefono FROM clientes";
 
-        try (Connection con = ConexionDB.obtenerConexion();
+        try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 

@@ -1,10 +1,12 @@
-package cuarteto.proyectoexamen.repositorio;
+package cuarteto.proyectoexamen.repository;
 
-import cuarteto.proyectoexamen.modelo.Cliente;
-import cuarteto.proyectoexamen.modelo.Despacho;
-import cuarteto.proyectoexamen.modelo.DetalleDespacho;
-import cuarteto.proyectoexamen.modelo.EstadoDespacho;
-import cuarteto.proyectoexamen.modelo.Producto;
+import cuarteto.proyectoexamen.connection.ConexionBD;
+import cuarteto.proyectoexamen.model.Cliente;
+import cuarteto.proyectoexamen.model.Despacho;
+import cuarteto.proyectoexamen.model.DetalleDespacho;
+import cuarteto.proyectoexamen.model.EstadoDespacho;
+import cuarteto.proyectoexamen.model.Producto;
+import cuarteto.proyectoexamen.repository.ProductoRepository;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -26,7 +28,7 @@ public class DespachoRepository {
                      "JOIN clientes c ON c.rut = d.rut_cliente " +
                      "ORDER BY d.fecha DESC";
 
-        try (Connection con = ConexionDB.obtenerConexion();
+        try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -60,7 +62,7 @@ public class DespachoRepository {
                             "(numero_despacho, codigo_producto, cantidad, precio_unitario) " +
                             "VALUES (?, ?, ?, ?)";
 
-        try (Connection con = ConexionDB.obtenerConexion()) {
+        try (Connection con = ConexionBD.getConnection()) {
             con.setAutoCommit(false);
             try (PreparedStatement psD = con.prepareStatement(sqlDespacho);
                  PreparedStatement psDet = con.prepareStatement(sqlDetalle)) {
@@ -92,7 +94,7 @@ public class DespachoRepository {
     public void actualizar(Despacho despacho) {
         String sql = "UPDATE despachos SET estado = ? WHERE numero_despacho = ?";
 
-        try (Connection con = ConexionDB.obtenerConexion();
+        try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, despacho.getEstado().name());

@@ -7,8 +7,8 @@ import cuarteto.proyectoexamen.exception.StockInsuficienteException;
 import cuarteto.proyectoexamen.model.AguaEmbotellada;
 import cuarteto.proyectoexamen.model.BebidaCarbonatada;
 import cuarteto.proyectoexamen.model.BebidaNatural;
-import cuarteto.proyectoexamen.model.GestionInventario;
-import cuarteto.proyectoexamen.model.Gestionable;
+import cuarteto.proyectoexamen.repository.GestionInventario;
+import cuarteto.proyectoexamen.repository.Gestionable;
 import cuarteto.proyectoexamen.model.Producto;
 
 import java.sql.Connection;
@@ -275,22 +275,29 @@ public class ProductoRepository implements GestionInventario, Gestionable {
     }
 
     private static Producto mapear(ResultSet rs) throws SQLException {
-        String tipo = rs.getString("tipo");
+
         String codigo = rs.getString("codigo");
         String nombre = rs.getString("nombre");
-        double precio = rs.getDouble("precio_unitario");
+        double precio_unitario = rs.getDouble("precio_unitario");
         int stock = rs.getInt("stock");
-        int volumen = rs.getInt("volumen_ml");
+        int volumen_ml = rs.getInt("volumen_ml");
+        String tipo = rs.getString("tipo");
+        double nivel_gasificado= rs.getDouble("nivel_gasificado");
+        String sabor = rs.getString("sabor");
+        double porcentaje_fruta = rs.getDouble("porcentaje_fruta");
+        boolean contiene_conservantes = rs.getBoolean("contiene_conservantes");
+        String tipo_agua = rs.getString("tipo_agua");
+        String   origen = rs.getString("origen");
 
         switch (tipo) {
             case TIPO_CARBONATADA:
-                return new BebidaCarbonatada(codigo, nombre, precio, stock, volumen,
+                return new BebidaCarbonatada(codigo, nombre, precio_unitario, stock, volumen_ml,
                         rs.getDouble("nivel_gasificacion"), rs.getString("sabor"));
             case TIPO_NATURAL:
-                return new BebidaNatural(codigo, nombre, precio, stock, volumen,
+                return new BebidaNatural(codigo, nombre, precio_unitario, stock, volumen_ml,
                         rs.getDouble("porcentaje_fruta"), rs.getBoolean("contiene_conservantes"));
             case TIPO_AGUA:
-                return new AguaEmbotellada(codigo, nombre, precio, stock, volumen,
+                return new AguaEmbotellada(codigo, nombre, precio_unitario, stock, volumen_ml,
                         rs.getString("tipo_agua"), rs.getString("origen"));
             default:
                 throw new SQLException("Tipo de producto desconocido en la BD: " + tipo);
