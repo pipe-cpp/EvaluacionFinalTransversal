@@ -74,7 +74,9 @@ public abstract class Producto {
     public void setVolumenMl(int volumenMl) {
         if (volumenMl <= 0) {
             throw new IllegalArgumentException("El volumen debe ser mayor que 0."); //Validacion El volumen de los productos debe ser mayor que cero.
-        }
+        } else if (volumenMl != 350  && volumenMl != 500  && volumenMl != 1000
+                && volumenMl != 1500 && volumenMl != 2000 && volumenMl != 3000) {
+            throw new IllegalArgumentException("El volumen debe cumplir con los formatos de la empresa.");}
         this.volumenMl = volumenMl;
     }
     //metodos abstractos
