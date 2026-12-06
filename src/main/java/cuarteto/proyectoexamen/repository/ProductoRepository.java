@@ -7,11 +7,8 @@ import cuarteto.proyectoexamen.exception.StockInsuficienteException;
 import cuarteto.proyectoexamen.model.AguaEmbotellada;
 import cuarteto.proyectoexamen.model.BebidaCarbonatada;
 import cuarteto.proyectoexamen.model.BebidaNatural;
-<<<<<<< HEAD
 import cuarteto.proyectoexamen.repository.GestionInventario;
 import cuarteto.proyectoexamen.repository.Gestionable;
-=======
->>>>>>> bda46e9 (a)
 import cuarteto.proyectoexamen.model.Producto;
 
 import java.sql.Connection;
