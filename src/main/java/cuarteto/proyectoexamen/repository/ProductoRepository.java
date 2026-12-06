@@ -15,7 +15,7 @@ public class ProductoRepository implements GestionInventario,Gestionable {
     @Override
     public void registrar(Producto producto) throws ProductoDuplicadoException {
     }
-    @Override 
+    @Override
     public void actualizar(Producto producto) throws ProductoNoEncontradoException {
     }
     @Override
