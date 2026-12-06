@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    public static final String URL = "jdbc:mysql://localhost/embotelladora";
+    public static final String URL = "jdbc:mysql://localhost/embotelladora_los_andes";
     public static final String USER = "root";
     public static final String PASS = "";
 
