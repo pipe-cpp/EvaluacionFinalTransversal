@@ -23,6 +23,7 @@ public class Despacho {
         this.estado = EstadoDespacho.PENDIENTE;
     }
 
+
     public String getNumeroDespacho() {
         return numeroDespacho;
     }

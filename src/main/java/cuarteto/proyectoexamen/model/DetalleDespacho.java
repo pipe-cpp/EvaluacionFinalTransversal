@@ -8,6 +8,9 @@ public class DetalleDespacho {
     private int cantidad;
     private double precioUnitario;
 
+    public DetalleDespacho() {
+    }
+
     public DetalleDespacho(Producto producto, int cantidad, double precioUnitario) {
         setProducto(producto);
         setCantidad(cantidad);

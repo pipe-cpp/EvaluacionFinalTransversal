@@ -33,7 +33,7 @@ public abstract class Producto {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El código no puede estar vacío.");
         }
-        this.codigo = codigo;
+        this.codigo = codigo.trim();
     }
     public String getNombre() {
         return nombre;

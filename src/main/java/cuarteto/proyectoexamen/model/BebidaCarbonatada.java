@@ -20,7 +20,7 @@ public class BebidaCarbonatada  extends Producto{
 
     public void setNivelGasificacion(double nivelGasificacion) {
         if (nivelGasificacion <= 0 || nivelGasificacion > 6) {
-            throw new IllegalArgumentException("El nivel de Gasificación debe ser entre 0 y 6");
+            throw new IllegalArgumentException("El nivel de Gasificación debe ser mayor a 0 y menor o igual a 6 vol.");
         }
         this.nivelGasificacion = nivelGasificacion;
     }
