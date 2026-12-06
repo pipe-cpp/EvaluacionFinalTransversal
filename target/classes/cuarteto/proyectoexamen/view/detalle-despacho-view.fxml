@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cuarteto.proyectoexamen.controller.DetalleDespachoController"
+      spacing="10.0" prefWidth="720.0" prefHeight="520.0">
+
+    <padding>
+        <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+    </padding>
+
+    <Label text="Detalle de Despacho"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="8.0" vgap="8.0">
+        <Label text="Número:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label fx:id="lblNumero" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <Label fx:id="lblFecha" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="Cliente:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="lblCliente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <Label fx:id="lblEstado" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+    </GridPane>
+
+    <TableView fx:id="tblDetalles" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDetProducto" text="Producto" prefWidth="240"/>
+            <TableColumn fx:id="colDetCantidad" text="Cantidad" prefWidth="80"/>
+            <TableColumn fx:id="colDetPrecioUnitario" text="Precio unitario" prefWidth="120"/>
+            <TableColumn fx:id="colDetSubtotal" text="Subtotal" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="16.0" alignment="CENTER_RIGHT">
+        <Label text="Total unidades:"/>
+        <Label fx:id="lblTotalUnidades" text="0"/>
+        <Label text="Total monto:"/>
+        <Label fx:id="lblTotalMonto" text="$0"/>
+    </HBox>
+
+    <HBox spacing="8.0" alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#onCerrar"/>
+    </HBox>
+</VBox>
