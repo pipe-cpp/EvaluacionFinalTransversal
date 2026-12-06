@@ -3,9 +3,9 @@ package cuarteto.proyectoexamen.controller;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
-import cuarteto.proyectoexamen.exceptions.ExcepcionStockInsuficiente;
-import cuarteto.proyectoexamen.exceptions.ExcepcionDespachoInvalido;
-import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.exception.StockInsuficienteException;
+import cuarteto.proyectoexamen.exception.DespachoInvalidoException;
+import cuarteto.proyectoexamen.exception.ProductoNoEncontradoException;
 import cuarteto.proyectoexamen.model.Cliente;
 import cuarteto.proyectoexamen.model.Despacho;
 import cuarteto.proyectoexamen.model.DetalleDespacho;
@@ -153,7 +153,7 @@ public class CrearDespachoController {
         Producto producto;
         try {
             producto = productoRepository.buscarPorCodigo(codigo.trim());
-        } catch (ExcepcionProductoNoEncontrado e) {
+        } catch (ProductoNoEncontradoException e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -161,7 +161,7 @@ public class CrearDespachoController {
         // 5. Agregar detalle al despacho
         try {
             despachoActual.agregarDetalle(producto, cantidad);
-        } catch (ExcepcionDespachoInvalido e) {
+        } catch (DespachoInvalidoException e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -226,10 +226,10 @@ public class CrearDespachoController {
 
         try {
             despachoActual.confirmarDespacho();
-        } catch (ExcepcionStockInsuficiente e) {
+        } catch (StockInsuficienteException e) {
             mostrarError(e.getMessage());
             return;
-        } catch (ExcepcionDespachoInvalido e) {
+        } catch (DespachoInvalidoException e) {
             mostrarError(e.getMessage());
             return;
         }
@@ -269,7 +269,7 @@ public class CrearDespachoController {
 
         try {
             despachoActual.cancelarDespacho();
-        } catch (ExcepcionDespachoInvalido e) {
+        } catch (DespachoInvalidoException e) {
             mostrarError(e.getMessage());
             return;
         }

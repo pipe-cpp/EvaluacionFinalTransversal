@@ -1,7 +1,7 @@
 package cuarteto.proyectoexamen.repository;
-import cuarteto.proyectoexamen.exceptions.ExcepcionProductoDuplicado;
-import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
-import cuarteto.proyectoexamen.exceptions.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.exception.ProductoDuplicadoException;
+import cuarteto.proyectoexamen.exception.ProductoNoEncontradoException;
+import cuarteto.proyectoexamen.exception.StockInsuficienteException;
 import cuarteto.proyectoexamen.model.Producto;
 
 import java.util.ArrayList;
@@ -13,30 +13,30 @@ public class ProductoRepository implements GestionInventario,Gestionable {
         return new ArrayList<>();
     }
     @Override
-    public void registrar(Producto producto) throws ExcepcionProductoDuplicado {
+    public void registrar(Producto producto) throws ProductoDuplicadoException {
     }
     @Override 
-    public void actualizar(Producto producto) throws ExcepcionProductoNoEncontrado {
+    public void actualizar(Producto producto) throws ProductoNoEncontradoException {
     }
     @Override
-    public void eliminar(String codigo) throws ExcepcionProductoNoEncontrado {
+    public void eliminar(String codigo) throws ProductoNoEncontradoException {
     }
 
-    public Producto buscarPorCodigo(String codigo) throws ExcepcionProductoNoEncontrado {
+    public Producto buscarPorCodigo(String codigo) throws ProductoNoEncontradoException {
         return null;
     }
 
     @Override
-    public void agregarStock(String codigo, int cantidad) throws ExcepcionProductoNoEncontrado {
+    public void agregarStock(String codigo, int cantidad) throws ProductoNoEncontradoException {
     }
 
     @Override
     public void descontarStock(String codigo, int cantidad)
-            throws ExcepcionProductoNoEncontrado, ExcepcionStockInsuficiente {
+            throws ProductoNoEncontradoException, StockInsuficienteException {
     }
 
     @Override
-    public int consultarStock(String codigo) throws ExcepcionProductoNoEncontrado {
+    public int consultarStock(String codigo) throws ProductoNoEncontradoException {
         return 0;
     }
 

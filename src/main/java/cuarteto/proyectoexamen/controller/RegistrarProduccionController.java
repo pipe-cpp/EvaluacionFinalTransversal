@@ -1,6 +1,6 @@
 package cuarteto.proyectoexamen.controller;
 
-import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.exception.ProductoNoEncontradoException;
 import cuarteto.proyectoexamen.repository.ProductoRepository;
 
 import javafx.fxml.FXML;
@@ -51,7 +51,7 @@ public class RegistrarProduccionController {
             actualizarStockActual();
             txtCantidad.clear();
             mostrarExito("Stock actualizado: +" + cantidad + " unidades.");
-        } catch (ExcepcionProductoNoEncontrado e) {
+        } catch (ProductoNoEncontradoException e) {
             mostrarError(e.getMessage());
         }
     }
@@ -79,7 +79,7 @@ public class RegistrarProduccionController {
         try {
             int stock = productoRepository.consultarStock(codigo.trim());
             lblStockActual.setText("Stock actual: " + stock);
-        } catch (ExcepcionProductoNoEncontrado e) {
+        } catch (ProductoNoEncontradoException e) {
             lblStockActual.setText("Producto no encontrado");
         }
     }

@@ -1,4 +1,4 @@
-package cuarteto.proyectoexamen.conexion;
+package cuarteto.proyectoexamen.connection;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

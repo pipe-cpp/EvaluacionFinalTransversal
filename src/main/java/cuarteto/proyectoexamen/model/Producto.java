@@ -1,6 +1,6 @@
 package cuarteto.proyectoexamen.model;
 
-import cuarteto.proyectoexamen.exceptions.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.exception.StockInsuficienteException;
 
 public abstract class Producto {
     //atributos
@@ -99,7 +99,7 @@ public abstract class Producto {
             throw new IllegalArgumentException("La cantidad a descontar debe ser mayor que 0.");
         }
         if (cantidad>this.stock){
-            throw new ExcepcionStockInsuficiente("Stock insuficiente,la cantidad a descontar no puede superar el Stock del producto"); // validacion	No se puede descontar una cantidad superior al stock disponible.
+            throw new StockInsuficienteException("Stock insuficiente,la cantidad a descontar no puede superar el Stock del producto"); // validacion	No se puede descontar una cantidad superior al stock disponible.
         }
         this.stock-=cantidad;
         return this.stock;

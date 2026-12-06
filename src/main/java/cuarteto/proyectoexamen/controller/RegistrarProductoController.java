@@ -1,7 +1,7 @@
 package cuarteto.proyectoexamen.controller;
 
-import cuarteto.proyectoexamen.exceptions.ExcepcionProductoDuplicado;
-import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.exception.ProductoDuplicadoException;
+import cuarteto.proyectoexamen.exception.ProductoNoEncontradoException;
 import cuarteto.proyectoexamen.model.AguaEmbotellada;
 import cuarteto.proyectoexamen.model.BebidaCarbonatada;
 import cuarteto.proyectoexamen.model.BebidaNatural;
@@ -99,9 +99,9 @@ public class RegistrarProductoController {
                 productoRepository.actualizar(producto);
             }
             onCerrar();
-        } catch (ExcepcionProductoDuplicado e) {
+        } catch (ProductoDuplicadoException e) {
             mostrarError(e.getMessage());
-        } catch (ExcepcionProductoNoEncontrado e) {
+        } catch (ProductoNoEncontradoException e) {
             mostrarError(e.getMessage());
         }
     }

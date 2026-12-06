@@ -1,6 +1,6 @@
 package cuarteto.proyectoexamen.controller;
 
-import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.exception.ProductoNoEncontradoException;
 import cuarteto.proyectoexamen.model.Despacho;
 import cuarteto.proyectoexamen.model.Producto;
 import cuarteto.proyectoexamen.repository.DespachoRepository;
@@ -222,7 +222,7 @@ public class MainController {
             refrescarProductos();
             refrescarInventario();
             mostrarExito("Producto eliminado: " + p.getNombre());
-        } catch (ExcepcionProductoNoEncontrado e) {
+        } catch (ProductoNoEncontradoException e) {
             mostrarError(e.getMessage());
         }
     }

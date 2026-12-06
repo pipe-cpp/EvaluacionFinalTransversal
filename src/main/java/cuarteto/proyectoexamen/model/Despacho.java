@@ -1,7 +1,7 @@
 package cuarteto.proyectoexamen.model;
 
-import cuarteto.proyectoexamen.exceptions.ExcepcionDespachoInvalido;
-import cuarteto.proyectoexamen.exceptions.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.exception.DespachoInvalidoException;
+import cuarteto.proyectoexamen.exception.StockInsuficienteException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ public class Despacho {
     }
 
     public void setNumeroDespacho(String numeroDespacho) {
-        if (numeroDespacho == null || numeroDespacho.isEmpty()) {
+        if (numeroDespacho == null || numeroDespacho.isBlank()) {
             throw new IllegalArgumentException("El número de despacho no puede estar vacío.");
         }
         this.numeroDespacho = numeroDespacho;
@@ -64,17 +64,17 @@ public class Despacho {
         return estado;
     }
 
-    public void agregarDetalle(Producto producto, int cantidad) throws ExcepcionDespachoInvalido {
+    public void agregarDetalle(Producto producto, int cantidad) throws DespachoInvalidoException {
         if (estado != EstadoDespacho.PENDIENTE) {
-            throw new ExcepcionDespachoInvalido("Solo se pueden agregar productos a un despacho pendiente.");
+            throw new DespachoInvalidoException("Solo se pueden agregar productos a un despacho pendiente.");
         }
         if (producto == null) {
-            throw new ExcepcionDespachoInvalido("El producto no puede ser nulo.");
+            throw new DespachoInvalidoException("El producto no puede ser nulo.");
         }
         if (cantidad <= 0) {
-            throw new ExcepcionDespachoInvalido("La cantidad debe ser mayor que cero.");
+            throw new DespachoInvalidoException("La cantidad debe ser mayor que cero.");
         }
-        DetalleDespacho detalle = new DetalleDespacho(producto, cantidad, producto.getPrecioUnitario());
+        DetalleDespacho detalle = new DetalleDespacho(producto, cantidad, producto.calcularPrecio());
         detalles.add(detalle);
     }
 
@@ -94,19 +94,19 @@ public class Despacho {
         return total;
     }
 
-    public void confirmarDespacho() throws ExcepcionDespachoInvalido {
+    public void confirmarDespacho() throws DespachoInvalidoException, StockInsuficienteException {
         if (estado == EstadoDespacho.CONFIRMADO) {
-            throw new ExcepcionDespachoInvalido("El despacho ya está confirmado.");
+            throw new DespachoInvalidoException("El despacho ya está confirmado.");
         }
         if (estado == EstadoDespacho.CANCELADO) {
-            throw new ExcepcionDespachoInvalido("Un despacho cancelado no puede confirmarse.");
+            throw new DespachoInvalidoException("Un despacho cancelado no puede confirmarse.");
         }
         if (detalles.isEmpty()) {
-            throw new ExcepcionDespachoInvalido("El despacho debe contener al menos un producto.");
+            throw new DespachoInvalidoException("El despacho debe contener al menos un producto.");
         }
         for (DetalleDespacho detalle : detalles) {
             if (detalle.getProducto().getStock() < detalle.getCantidad()) {
-                throw new ExcepcionStockInsuficiente(
+                throw new StockInsuficienteException(
                         "Stock insuficiente para el producto " + detalle.getProducto().getNombre() + ".");
             }
         }
@@ -116,12 +116,12 @@ public class Despacho {
         estado = EstadoDespacho.CONFIRMADO;
     }
 
-    public void cancelarDespacho() throws ExcepcionDespachoInvalido{
+    public void cancelarDespacho() throws DespachoInvalidoException {
         if (estado == EstadoDespacho.CONFIRMADO) {
-            throw new ExcepcionDespachoInvalido("Un despacho confirmado no puede cancelarse.");
+            throw new DespachoInvalidoException("Un despacho confirmado no puede cancelarse.");
         }
         if (estado == EstadoDespacho.CANCELADO) {
-            throw new ExcepcionDespachoInvalido("El despacho ya está cancelado.");
+            throw new DespachoInvalidoException("El despacho ya está cancelado.");
         }
         estado = EstadoDespacho.CANCELADO;
     }
