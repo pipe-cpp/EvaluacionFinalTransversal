@@ -28,8 +28,8 @@ public abstract class Producto {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo.equals(this.codigo)) {
-            throw new IllegalArgumentException("El codigo ya existe en el sistema"); // validacion Cada producto debe tener un código único.
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("El código no puede estar vacío.");
         }
         this.codigo = codigo;
     }
