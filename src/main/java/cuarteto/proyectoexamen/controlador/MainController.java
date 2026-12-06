@@ -250,10 +250,6 @@ public class MainController {
         mostrarInfo("Inventario actualizado.");
     }
 
-    // ================================================================
-    // CONFIGURACIÓN DE COLUMNAS
-    // ================================================================
-
     private void configurarColumnasProductos() {
         colProdCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colProdNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
