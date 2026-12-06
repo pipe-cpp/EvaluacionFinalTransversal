@@ -19,8 +19,8 @@ public class BebidaCarbonatada  extends Producto{
     }
 
     public void setNivelGasificacion(double nivelGasificacion) {
-        if (nivelGasificacion <= 0) {
-            throw new IllegalArgumentException("El nivel de Gasificación debe ser mayor que 0.");
+        if (nivelGasificacion <= 0 || nivelGasificacion > 6) {
+            throw new IllegalArgumentException("El nivel de Gasificación debe ser entre 0 y 6");
         }
         this.nivelGasificacion = nivelGasificacion;
     }
@@ -50,19 +50,20 @@ public class BebidaCarbonatada  extends Producto{
 
             */
         if(gas>0 && gas<=2.0){ //Gas = suave
-            recargo += ml * 0.15;}
+            recargo = ml * 0.15;}
         else if(gas>2.0 && gas<=4.0){
-            recargo += ml * 0.21;}
+            recargo = ml * 0.21;}
         else if(gas>4.0 && gas<=6.0){
-            recargo += ml * 0.27;}
+            recargo = ml * 0.27;}
         else{
-            System.out.println("nivel de gas fuera de los estándares de la empresa.");}
+            throw new IllegalArgumentException("Nivel de gas fuera de los estándares de la empresa.");
+        }
 
         return precio + recargo;
     }
 
     @Override
     public String obtenerDescripcion() {
-        return  null;
+        return  "Tipo: Bebida Carbonatada, Sabor: " + getSabor() + " ,Precio: $" + calcularPrecio();
     }
 }
