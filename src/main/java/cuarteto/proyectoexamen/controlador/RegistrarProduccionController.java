@@ -1,6 +1,6 @@
 package cuarteto.proyectoexamen.controlador;
 
-import cuarteto.proyectoexamen.Exepciones.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
 import cuarteto.proyectoexamen.repositorio.ProductoRepository;
 
 import javafx.fxml.FXML;
