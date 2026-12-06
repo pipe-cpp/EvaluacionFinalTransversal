@@ -12,7 +12,7 @@
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cuarteto.proyectoexamen.controller.RegistrarProductoController"
+      fx:controller="cuarteto.proyectoexamen.controlador.RegistrarProductoController"
       spacing="10.0" prefWidth="560.0">
 
     <padding>
