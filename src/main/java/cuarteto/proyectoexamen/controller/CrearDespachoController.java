@@ -118,7 +118,6 @@ public class CrearDespachoController {
 
     @FXML
     private void onAgregarProducto() {
-        // 1. Crear el despacho desde la cabecera si es la primera vez
         if (despachoActual == null) {
             try {
                 despachoActual = crearDespachoDesdeCabecera();
@@ -129,7 +128,6 @@ public class CrearDespachoController {
             }
         }
 
-        // validar cantidad
         int cantidad;
         try {
             cantidad = leerEntero(txtCantidad.getText(), "La cantidad debe ser un número entero.");
@@ -142,14 +140,12 @@ public class CrearDespachoController {
             return;
         }
 
-        // validar código de producto
         String codigo = txtCodigoProducto.getText();
         if (codigo == null || codigo.isBlank()) {
             mostrarError("Ingrese el código del producto.");
             return;
         }
 
-        // buscar producto
         Producto producto;
         try {
             producto = productoRepository.buscarPorCodigo(codigo.trim());
@@ -158,7 +154,6 @@ public class CrearDespachoController {
             return;
         }
 
-        // 5. Agregar detalle al despacho
         try {
             despachoActual.agregarDetalle(producto, cantidad);
         } catch (DespachoInvalidoException e) {
@@ -166,13 +161,13 @@ public class CrearDespachoController {
             return;
         }
 
-        // actualizar
         refrescarDetalles();
         actualizarTotales();
         txtCodigoProducto.clear();
         txtCantidad.clear();
         btnConfirmar.setDisable(false);
         btnCancelarDespacho.setDisable(false);
+        btnEliminarDetalle.setDisable(false);
         mostrarExito("Producto agregado: " + producto.getNombre() + " x " + cantidad);
     }
 
@@ -215,7 +210,25 @@ public class CrearDespachoController {
         lblTotalMonto.setText(formatearMoneda(despachoActual.calcularTotal()));
     }
 
-    
+    @FXML
+    private void onEliminarDetalle() {
+        if (despachoActual == null
+                || despachoActual.getEstado() != cuarteto.proyectoexamen.model.EstadoDespacho.PENDIENTE) {
+            mostrarError("No hay un despacho pendiente para editar.");
+            return;
+        }
+        DetalleDespacho seleccionado = tblDetalles.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Seleccione un producto para eliminar.");
+            return;
+        }
+        despachoActual.getDetalles().remove(seleccionado);
+        refrescarDetalles();
+        actualizarTotales();
+        btnEliminarDetalle.setDisable(despachoActual.getDetalles().isEmpty());
+        btnConfirmar.setDisable(despachoActual.getDetalles().isEmpty());
+        mostrarInfo("Producto eliminado del despacho.");
+    }
 
     @FXML
     private void onConfirmarDespacho() {
@@ -234,13 +247,18 @@ public class CrearDespachoController {
             return;
         }
 
-        despachoRepository.registrar(despachoActual);
-        Set<Producto> afectados = new HashSet<>();
-        for (DetalleDespacho detalle : despachoActual.getDetalles()) {
-            afectados.add(detalle.getProducto());
-        }
-        for (Producto producto : afectados) {
-            productoRepository.actualizar(producto);
+        try {
+            despachoRepository.registrar(despachoActual);
+            Set<Producto> afectados = new HashSet<>();
+            for (DetalleDespacho detalle : despachoActual.getDetalles()) {
+                afectados.add(detalle.getProducto());
+            }
+            for (Producto producto : afectados) {
+                productoRepository.actualizar(producto);
+            }
+        } catch (RuntimeException e) {
+            mostrarError("No se pudo guardar el despacho: " + e.getMessage());
+            return;
         }
 
         lblEstado.setText(despachoActual.getEstado().name());
@@ -274,10 +292,17 @@ public class CrearDespachoController {
             return;
         }
 
+        try {
+            despachoRepository.registrar(despachoActual);
+        } catch (RuntimeException e) {
+            mostrarError("No se pudo guardar el despacho cancelado: " + e.getMessage());
+            return;
+        }
+
         lblEstado.setText(despachoActual.getEstado().name());
         bloquearEdicion();
         mostrarExito("Despacho " + despachoActual.getNumeroDespacho() + " cancelado.");
-}
+    }
 
     @FXML
     private void onCerrar() {

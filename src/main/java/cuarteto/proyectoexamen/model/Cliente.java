@@ -121,11 +121,13 @@ public class Cliente {
             throw new IllegalArgumentException("El teléfono no puede estar vacío");
         }
 
-        if (telefono.length() != 9) {
-            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos");
+        String telefonoNormalizado = telefono.trim();
+        if (!telefonoNormalizado.matches("(?:\\+?56)?9\\d{8}")) {
+            throw new IllegalArgumentException(
+                    "El teléfono debe tener 9 dígitos, opcionalmente con prefijo +56.");
         }
 
-        this.telefono = telefono;
+        this.telefono = telefonoNormalizado;
     }
 }
 

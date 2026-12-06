@@ -7,8 +7,11 @@ import cuarteto.proyectoexamen.exception.StockInsuficienteException;
 import cuarteto.proyectoexamen.model.AguaEmbotellada;
 import cuarteto.proyectoexamen.model.BebidaCarbonatada;
 import cuarteto.proyectoexamen.model.BebidaNatural;
+<<<<<<< HEAD
 import cuarteto.proyectoexamen.repository.GestionInventario;
 import cuarteto.proyectoexamen.repository.Gestionable;
+=======
+>>>>>>> bda46e9 (a)
 import cuarteto.proyectoexamen.model.Producto;
 
 import java.sql.Connection;
@@ -246,7 +249,6 @@ public class ProductoRepository implements GestionInventario, Gestionable {
 
             int filasAfectadas = ps.executeUpdate();
             if (filasAfectadas == 0) {
-                // No se actualizó: o no existe el producto, o no hay stock suficiente.
                 String consulta = "SELECT stock FROM productos WHERE codigo = ?";
                 try (PreparedStatement psConsulta = con.prepareStatement(consulta)) {
                     psConsulta.setString(1, codigo);

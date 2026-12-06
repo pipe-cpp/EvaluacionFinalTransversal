@@ -44,14 +44,12 @@ public class AguaEmbotellada extends Producto{
     @Override
     public double calcularPrecio() {
          double precio = getPrecioUnitario();
-        // datos recopilados basado en precios reales de mercado:
-        // purificada (1L) = referencia exacta | mineral app +10% | saborizada app +35%
         if(tipoAgua==null){throw new IllegalStateException("Tipo de agua no está definido.");}
         if (tipoAgua.equals("purificada")) {
             return precio;
         } else if (tipoAgua.equals("mineral")) {
             return precio * 1.10;
-        } else { // saborizada
+        } else {
             return precio * 1.35;
         }
     }

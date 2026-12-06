@@ -32,7 +32,6 @@ public class MainController {
     private final ProductoRepository productoRepository = new ProductoRepository();
     private final DespachoRepository despachoRepository = new DespachoRepository();
 
-    // panel productos
     @FXML private VBox paneProductos;
     @FXML private TableView<Producto> tblProductos;
     @FXML private TableColumn<Producto, String> colProdCodigo;
@@ -42,7 +41,6 @@ public class MainController {
     @FXML private TableColumn<Producto, Integer> colProdStock;
     @FXML private TableColumn<Producto, Integer> colProdVolumen;
 
-    // Panel despachos
     @FXML private VBox paneDespachos;
     @FXML private TableView<Despacho> tblDespachos;
     @FXML private TableColumn<Despacho, String> colDespNumero;
@@ -52,7 +50,6 @@ public class MainController {
     @FXML private TableColumn<Despacho, Integer> colDespUnidades;
     @FXML private TableColumn<Despacho, String> colDespMonto;
 
-    // Panel inventario
     @FXML private VBox paneInventario;
     @FXML private TableView<Producto> tblInventario;
     @FXML private TableColumn<Producto, String> colInvCodigo;
@@ -61,12 +58,10 @@ public class MainController {
     @FXML private TableColumn<Producto, Integer> colInvStock;
     @FXML private TableColumn<Producto, String> colInvPrecio;
 
-    // Buscador
     @FXML private TextField txtBuscar;
     @FXML private Button btnBuscar;
     @FXML private Button btnMostrarTodos;
 
-    // mensajes
     @FXML private Label lblMensaje;
 
     @FXML

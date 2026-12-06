@@ -90,7 +90,6 @@ CREATE TABLE detalle_despacho (
 INSERT INTO productos
   (codigo, nombre, precio_unitario, stock, volumen_ml, tipo, nivel_gasificacion, sabor, porcentaje_fruta, contiene_conservantes, tipo_agua, origen)
 VALUES
-  -- Bebidas carbonatadas
   ('B001','Cola Clásica 350 ml',     800.00, 1500,  350,'CARBONATADA', 2.50,'Cola',    NULL, NULL, NULL, NULL),
   ('B002','Cola Clásica 500 ml',    1100.00, 1200,  500,'CARBONATADA', 2.50,'Cola',    NULL, NULL, NULL, NULL),
   ('B003','Cola Clásica 1000 ml',   1800.00,  900, 1000,'CARBONATADA', 2.50,'Cola',    NULL, NULL, NULL, NULL),
@@ -100,14 +99,12 @@ VALUES
   ('B007','Limón 350 ml',            750.00,  800,  350,'CARBONATADA', 2.30,'Limón',   NULL, NULL, NULL, NULL),
   ('B008','Limón 1000 ml',          1700.00,  550, 1000,'CARBONATADA', 2.30,'Limón',   NULL, NULL, NULL, NULL),
 
-  -- Bebidas naturales
   ('B009','Jugo de Manzana 500 ml',  1500.00, 400,  500,'NATURAL', NULL, NULL, 35.00, FALSE, NULL, NULL),
   ('B010','Jugo de Manzana 1000 ml', 2600.00, 300, 1000,'NATURAL', NULL, NULL, 35.00, FALSE, NULL, NULL),
   ('B011','Jugo de Naranja 500 ml',  1600.00, 450,  500,'NATURAL', NULL, NULL, 40.00, FALSE, NULL, NULL),
   ('B012','Jugo de Naranja 1500 ml', 4200.00, 250, 1500,'NATURAL', NULL, NULL, 40.00, FALSE, NULL, NULL),
   ('B013','Jugo de Piña 500 ml',     1700.00, 350,  500,'NATURAL', NULL, NULL, 30.00, TRUE,  NULL, NULL),
 
-  -- Aguas embotelladas
   ('B014','Agua Mineral 500 ml',      700.00, 2000,  500,'AGUA', NULL, NULL, NULL, NULL, 'mineral',    'Manantial Los Andes'),
   ('B015','Agua Mineral 1000 ml',    1200.00, 1500, 1000,'AGUA', NULL, NULL, NULL, NULL, 'mineral',    'Manantial Los Andes'),
   ('B016','Agua Mineral 2000 ml',    2000.00,  900, 2000,'AGUA', NULL, NULL, NULL, NULL, 'mineral',    'Manantial Los Andes'),

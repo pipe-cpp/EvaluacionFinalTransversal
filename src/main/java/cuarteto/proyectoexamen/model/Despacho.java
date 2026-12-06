@@ -65,13 +65,16 @@ public class Despacho {
         return estado;
     }
 
+    public void reconstruir(EstadoDespacho estado, List<DetalleDespacho> detalles) {
+        if (estado == null || detalles == null) {
+            throw new IllegalArgumentException("El estado y los detalles no pueden ser nulos.");
+        }
+        this.detalles.clear();
+        this.detalles.addAll(detalles);
+        this.estado = estado;
+    }
+
     public void agregarDetalle(Producto producto, int cantidad) throws DespachoInvalidoException {
-        /*- este metodo agrega un producto al despacho
-        - si el producto ya esta en la lista, suma la cantidad
-        - si no esta, crea un DetalleDespacho nuevo con el precio actual del producto
-         */
-
-
         if (estado != EstadoDespacho.PENDIENTE) {
             throw new DespachoInvalidoException("Solo se pueden agregar productos a un despacho pendiente.");
         }
@@ -81,14 +84,13 @@ public class Despacho {
         if (cantidad <= 0) {
             throw new DespachoInvalidoException("La cantidad debe ser mayor que cero.");
         }
-        for (DetalleDespacho detalle : detalles) { // aqui busca si el producto está en despacho
+        for (DetalleDespacho detalle : detalles) {
             if (detalle.getProducto().getCodigo().equals(producto.getCodigo())) {
                 int cantidadAnterior = detalle.getCantidad();
-                detalle.setCantidad(cantidadAnterior + cantidad);//se suma la cantidad
+                detalle.setCantidad(cantidadAnterior + cantidad);
                 return;
             }
         }
-        // Si llego hasta aca, es porque NO lo encontro y se agrega uno nuevo
         DetalleDespacho detalle = new DetalleDespacho(producto, cantidad, producto.calcularPrecio());
         detalles.add(detalle);
     }

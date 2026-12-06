@@ -43,13 +43,7 @@ public class BebidaCarbonatada  extends Producto{
         double precio = getPrecioUnitario();
 
 
-        /*
-            Formato de botella	Gas suave (1,5 – 2,0 vol)	Gas estándar (2,5 – 3,5 vol)	Gas intensa (4,0 – 4,5 vol) <---- datos recopilados de referencia
-            1 litro (Doméstica)		          $150		    		$210			                	$270          =
-            calculo de tarifa por ml app.     $0.15                 $0.21                               $0.27
-
-            */
-        if(gas>0 && gas<=2.0){ //Gas = suave
+        if(gas>0 && gas<=2.0){
             recargo = ml * 0.15;}
         else if(gas>2.0 && gas<=4.0){
             recargo = ml * 0.21;}

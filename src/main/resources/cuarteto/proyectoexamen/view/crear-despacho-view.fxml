@@ -62,7 +62,7 @@
     </HBox>
 
     <HBox spacing="8.0" alignment="CENTER_RIGHT">
-        <Button fx:id="btnEliminarDetalle" text="Eliminar detalle" onAction="#onEliminarDetalle"/>
+        <Button fx:id="btnEliminarDetalle" text="Eliminar detalle" onAction="#onEliminarDetalle" disable="true"/>
         <Button fx:id="btnConfirmar" text="Confirmar despacho" onAction="#onConfirmarDespacho"/>
         <Button fx:id="btnCancelarDespacho" text="Cancelar despacho" onAction="#onCancelarDespacho"/>
         <Button text="Cerrar" onAction="#onCerrar"/>
