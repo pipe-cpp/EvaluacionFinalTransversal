@@ -7,20 +7,20 @@ import cuarteto.proyectoexamen.modelo.Producto;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductoRepository implements GestionInventario {
+public class ProductoRepository implements GestionInventario,Gestionable {
 
     public List<Producto> obtenerTodos() {
 
 
         return new ArrayList<>();
     }
-
+    @Override
     public void registrar(Producto producto) throws ExcepcionProductoDuplicado {
     }
-
+    @Override 
     public void actualizar(Producto producto) throws ExcepcionProductoNoEncontrado {
     }
-
+    @Override
     public void eliminar(String codigo) throws ExcepcionProductoNoEncontrado {
     }
 
