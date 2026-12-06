@@ -13,7 +13,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="cuarteto.proyectoexamen.controlador.MainController"
+            fx:controller="cuarteto.proyectoexamen.controller.MainController"
             prefWidth="1000.0" prefHeight="700.0">
 
     <top>
