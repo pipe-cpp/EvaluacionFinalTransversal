@@ -413,7 +413,7 @@ public void descontarStock(String codigo, int cantidad) {
 
     @Override
     public List<Producto> listarProductos() {
-
+        return obtenerTodos();
     }
 
 
