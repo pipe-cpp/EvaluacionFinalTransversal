@@ -296,7 +296,7 @@ public class MainController {
         btnMostrarTodos.setDisable(!inv);
     }
 
-      private void refrescarProductos() {
+    private void refrescarProductos() {
         tblProductos.setItems(FXCollections.observableArrayList(productoRepository.listarProductos()));
     }
 
