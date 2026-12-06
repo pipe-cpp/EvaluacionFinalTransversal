@@ -9,7 +9,7 @@ import java.util.List;
 
 public class ProductoRepository implements GestionInventario,Gestionable {
 
-    public List<Producto> obtenerTodos() {
+    private List<Producto> obtenerTodos() {
         return new ArrayList<>();
     }
     @Override
