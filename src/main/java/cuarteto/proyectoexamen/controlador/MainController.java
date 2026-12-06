@@ -224,7 +224,7 @@ public class MainController {
             return;
         }
         String f = filtro.trim().toLowerCase();
-        List<Producto> productos = productoRepository.obtenerTodos();
+        List<Producto> productos = productoRepository.listarProductos();
         List<Producto> filtrados = productos.stream()
                 .filter(p -> p.getCodigo().toLowerCase().contains(f)
                         || p.getNombre().toLowerCase().contains(f))
