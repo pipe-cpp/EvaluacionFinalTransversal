@@ -1,7 +1,7 @@
-package cuarteto.proyectoexamen.controlador;
+package cuarteto.proyectoexamen.controller;
 
-import cuarteto.proyectoexamen.modelo.Despacho;
-import cuarteto.proyectoexamen.modelo.DetalleDespacho;
+import cuarteto.proyectoexamen.model.Despacho;
+import cuarteto.proyectoexamen.model.DetalleDespacho;
 
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;

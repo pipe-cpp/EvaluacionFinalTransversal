@@ -1,6 +1,6 @@
-package cuarteto.proyectoexamen.modelo;
+package cuarteto.proyectoexamen.model;
 
-import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.exceptions.ExcepcionStockInsuficiente;
 
 public abstract class Producto {
     //atributos

@@ -1,10 +1,10 @@
-package cuarteto.proyectoexamen.controlador;
+package cuarteto.proyectoexamen.controller;
 
-import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
-import cuarteto.proyectoexamen.modelo.Despacho;
-import cuarteto.proyectoexamen.modelo.Producto;
-import cuarteto.proyectoexamen.repositorio.DespachoRepository;
-import cuarteto.proyectoexamen.repositorio.ProductoRepository;
+import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.model.Despacho;
+import cuarteto.proyectoexamen.model.Producto;
+import cuarteto.proyectoexamen.repository.DespachoRepository;
+import cuarteto.proyectoexamen.repository.ProductoRepository;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleObjectProperty;

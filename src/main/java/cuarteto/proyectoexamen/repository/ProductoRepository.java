@@ -1,8 +1,8 @@
-package cuarteto.proyectoexamen.repositorio;
-import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoDuplicado;
-import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
-import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
-import cuarteto.proyectoexamen.modelo.Producto;
+package cuarteto.proyectoexamen.repository;
+import cuarteto.proyectoexamen.exceptions.ExcepcionProductoDuplicado;
+import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.exceptions.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.model.Producto;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package cuarteto.proyectoexamen.Excepciones;
+package cuarteto.proyectoexamen.exceptions;
 
 public class ExcepcionProductoDuplicado extends RuntimeException {
     public ExcepcionProductoDuplicado(String message) {

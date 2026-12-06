@@ -1,4 +1,4 @@
-package cuarteto.proyectoexamen.modelo;
+package cuarteto.proyectoexamen.model;
 
 public interface Gestionable {
 

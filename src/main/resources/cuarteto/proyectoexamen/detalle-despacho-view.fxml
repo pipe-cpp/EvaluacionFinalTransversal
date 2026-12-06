@@ -11,7 +11,7 @@
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cuarteto.proyectoexamen.controlador.DetalleDespachoController"
+      fx:controller="cuarteto.proyectoexamen.controller.DetalleDespachoController"
       spacing="10.0" prefWidth="720.0" prefHeight="520.0">
 
     <padding>

@@ -1,12 +1,12 @@
-package cuarteto.proyectoexamen.controlador;
+package cuarteto.proyectoexamen.controller;
 
-import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoDuplicado;
-import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
-import cuarteto.proyectoexamen.modelo.AguaEmbotellada;
-import cuarteto.proyectoexamen.modelo.BebidaCarbonatada;
-import cuarteto.proyectoexamen.modelo.BebidaNatural;
-import cuarteto.proyectoexamen.modelo.Producto;
-import cuarteto.proyectoexamen.repositorio.ProductoRepository;
+import cuarteto.proyectoexamen.exceptions.ExcepcionProductoDuplicado;
+import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.model.AguaEmbotellada;
+import cuarteto.proyectoexamen.model.BebidaCarbonatada;
+import cuarteto.proyectoexamen.model.BebidaNatural;
+import cuarteto.proyectoexamen.model.Producto;
+import cuarteto.proyectoexamen.repository.ProductoRepository;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;

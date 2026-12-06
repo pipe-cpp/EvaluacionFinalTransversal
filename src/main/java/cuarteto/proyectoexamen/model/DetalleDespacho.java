@@ -1,6 +1,6 @@
-package cuarteto.proyectoexamen.modelo;
+package cuarteto.proyectoexamen.model;
 
-import cuarteto.proyectoexamen.Excepciones.ExcepcionDespachoInvalido;
+import cuarteto.proyectoexamen.exceptions.ExcepcionDespachoInvalido;
 
 public class DetalleDespacho {
 

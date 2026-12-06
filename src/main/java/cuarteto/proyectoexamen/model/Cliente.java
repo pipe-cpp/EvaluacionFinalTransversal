@@ -1,4 +1,4 @@
-package cuarteto.proyectoexamen.modelo;
+package cuarteto.proyectoexamen.model;
 
 public class Cliente {
 
@@ -124,8 +124,6 @@ public class Cliente {
         if (telefono.length() != 9) {
             throw new IllegalArgumentException("El teléfono debe tener 9 dígitos");
         }
-
-
 
         this.telefono = telefono;
     }

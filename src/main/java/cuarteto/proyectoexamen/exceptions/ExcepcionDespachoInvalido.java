@@ -1,4 +1,4 @@
-package cuarteto.proyectoexamen.Excepciones;
+package cuarteto.proyectoexamen.exceptions;
 
 public class ExcepcionDespachoInvalido extends Exception{
 

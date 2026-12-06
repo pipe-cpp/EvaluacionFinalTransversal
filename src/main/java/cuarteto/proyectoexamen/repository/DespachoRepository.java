@@ -1,6 +1,6 @@
-package cuarteto.proyectoexamen.repositorio;
+package cuarteto.proyectoexamen.repository;
 
-import cuarteto.proyectoexamen.modelo.Despacho;
+import cuarteto.proyectoexamen.model.Despacho;
 
 import java.util.ArrayList;
 import java.util.List;

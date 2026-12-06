@@ -1,10 +1,10 @@
-package cuarteto.proyectoexamen.repositorio;
+package cuarteto.proyectoexamen.repository;
 
 import java.util.List;
 
-import cuarteto.proyectoexamen.Excepciones.ExcepcionProductoNoEncontrado;
-import cuarteto.proyectoexamen.Excepciones.ExcepcionStockInsuficiente;
-import cuarteto.proyectoexamen.modelo.Producto;
+import cuarteto.proyectoexamen.exceptions.ExcepcionProductoNoEncontrado;
+import cuarteto.proyectoexamen.exceptions.ExcepcionStockInsuficiente;
+import cuarteto.proyectoexamen.model.Producto;
 
 public interface GestionInventario {
 
