@@ -41,8 +41,8 @@ public class RegistrarProduccionController {
             mostrarError(e.getMessage());
             return;
         }
-        if (cantidad <= 0) {
-            mostrarError("La cantidad debe ser mayor que cero.");
+        if (cantidad <= 0 || cantidad >= 100) {
+            mostrarError("La cantidad debe ser mayor que cero y mayor a cien.");
             return;
         }
 
