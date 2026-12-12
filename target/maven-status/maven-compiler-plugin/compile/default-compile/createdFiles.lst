@@ -1,7 +1,6 @@
 cuarteto\proyectoexamen\exception\ProductoNoEncontradoException.class
 cuarteto\proyectoexamen\controller\CrearDespachoController.class
 cuarteto\proyectoexamen\model\BebidaCarbonatada.class
-cuarteto\proyectoexamen\connection\ConexionBD.class
 cuarteto\proyectoexamen\controller\CrearDespachoController$1.class
 cuarteto\proyectoexamen\exception\DespachoInvalidoException.class
 cuarteto\proyectoexamen\model\Producto.class

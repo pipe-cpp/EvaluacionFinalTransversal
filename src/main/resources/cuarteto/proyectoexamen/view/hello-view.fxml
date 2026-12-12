@@ -39,11 +39,8 @@
             <Button text="3. Registrar producción" maxWidth="Infinity" onAction="#onRegistrarProduccion"/>
             <Button text="4. Consultar inventario" maxWidth="Infinity" onAction="#onConsultarInventario"/>
             <Button text="5. Crear despacho" maxWidth="Infinity" onAction="#onCrearDespacho"/>
-            <Button text="6. Agregar productos a despacho" maxWidth="Infinity" onAction="#onAgregarProductosDespacho"/>
-            <Button text="7. Confirmar despacho" maxWidth="Infinity" onAction="#onConfirmarDespacho"/>
-            <Button text="8. Historial de despachos" maxWidth="Infinity" onAction="#onHistorialDespachos"/>
-            <Button text="9. Detalle de un despacho" maxWidth="Infinity" onAction="#onDetalleDespacho"/>
-            <Button text="10. Salir" maxWidth="Infinity" onAction="#onSalir"/>
+            <Button text="6. Historial de despachos" maxWidth="Infinity" onAction="#onHistorialDespachos"/>
+            <Button text="7. Salir" maxWidth="Infinity" onAction="#onSalir"/>
         </VBox>
     </left>
 
