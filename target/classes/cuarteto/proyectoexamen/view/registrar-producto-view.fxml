@@ -47,7 +47,7 @@
         <Label text="Sabor:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
         <TextField fx:id="txtSabor" GridPane.rowIndex="7" GridPane.columnIndex="1" disable="true"/>
 
-        <Label text="% fruta:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <Label text="porcentaje fruta:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
         <TextField fx:id="txtPorcentajeFruta" GridPane.rowIndex="8" GridPane.columnIndex="1" disable="true"/>
 
         <Label text="Contiene conservantes:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>

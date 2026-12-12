@@ -58,7 +58,7 @@
         <Label text="Total unidades:"/>
         <Label fx:id="lblTotalUnidades" text="0"/>
         <Label text="Total monto:"/>
-        <Label fx:id="lblTotalMonto" text="$0"/>
+        <Label fx:id="lblTotalMonto" text="0"/>
     </HBox>
 
     <HBox spacing="8.0" alignment="CENTER_RIGHT">
