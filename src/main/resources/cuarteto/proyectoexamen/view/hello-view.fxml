@@ -50,7 +50,7 @@
                 <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
             </padding>
 
-            <HBox spacing="8.0" alignment="CENTER_LEFT">
+            <HBox fx:id="barraBusqueda" spacing="8.0" alignment="CENTER_LEFT">
                 <Label text="Buscar en inventario:"/>
                 <TextField fx:id="txtBuscar" prefWidth="220.0" disable="true"/>
                 <Button fx:id="btnBuscar" text="Buscar" onAction="#onBuscar" disable="true"/>

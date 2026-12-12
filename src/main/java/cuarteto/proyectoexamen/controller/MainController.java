@@ -19,9 +19,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
 
 import java.io.IOException;
 import java.util.List;
@@ -57,7 +59,7 @@ public class MainController {
     @FXML private TableColumn<Producto, String> colInvTipo;
     @FXML private TableColumn<Producto, Integer> colInvStock;
     @FXML private TableColumn<Producto, String> colInvPrecio;
-
+    @FXML private HBox barraBusqueda;
     @FXML private TextField txtBuscar;
     @FXML private Button btnBuscar;
     @FXML private Button btnMostrarTodos;
@@ -338,6 +340,15 @@ public class MainController {
         txtBuscar.setDisable(!inv);
         btnBuscar.setDisable(!inv);
         btnMostrarTodos.setDisable(!inv);
+
+        if (desp){
+            barraBusqueda.setVisible(false);
+            barraBusqueda.setManaged(false);
+        }else {
+            barraBusqueda.setVisible(true);
+            barraBusqueda.setManaged(true);
+        }
+
     }
 
     private void refrescarProductos() {
